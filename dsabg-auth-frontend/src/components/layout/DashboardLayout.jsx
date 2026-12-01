@@ -1,28 +1,16 @@
 import { Outlet } from 'react-router-dom';
 import Header from './Header';
-import Navbar from './Navbar';
-import Aside from './Aside';
 import '../../styles/DashboardLayout.css';
 
 /**
- * Shell layout for all authenticated dashboard pages.
- * Structure:
- *   <header>   — branding + user + logout
- *   <nav>      — main top navigation
- *   <div.body>
- *     <aside>  — sidebar
- *     <main>   — page content via <Outlet />
- *   </div>
- * No footer.
+ * Minimal shell for authenticated pages. The public homepage owns its
+ * navigation layout; inner routes render only their selected page here.
  */
 const DashboardLayout = () => {
     return (
         <div className="dashboard-layout">
             <Header />
-            <Navbar />
-
             <div className="dashboard-body">
-                <Aside />
                 <main className="dashboard-main" id="main-content">
                     <Outlet />
                 </main>

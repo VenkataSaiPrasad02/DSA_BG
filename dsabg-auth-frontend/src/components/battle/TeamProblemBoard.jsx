@@ -1,5 +1,5 @@
 const TeamProblemList = ({ team, problems, solvedIds, selectedProblemId, onSelect }) => {
-    const solvedCount = solvedIds.length;
+    const solvedCount = solvedIds?.length;
 
     return (
         <section
@@ -11,11 +11,13 @@ const TeamProblemList = ({ team, problems, solvedIds, selectedProblemId, onSelec
                     <span className="battle-team-kicker">ALLOCATED PROBLEMS</span>
                     <h2 id={`battle-team-${team}-heading`}>Team {team}</h2>
                 </div>
-                <span className="battle-team-progress">{solvedCount}/{problems.length} solved</span>
+                {solvedIds && (
+                    <span className="battle-team-progress">{solvedCount}/{problems.length} solved</span>
+                )}
             </header>
             <div className="battle-team-problems">
                 {problems.map((problem) => {
-                    const isSolved = solvedIds.includes(problem.id);
+                    const isSolved = solvedIds?.includes(problem.id);
                     const isSelected = selectedProblemId === problem.id;
 
                     return (
@@ -32,14 +34,16 @@ const TeamProblemList = ({ team, problems, solvedIds, selectedProblemId, onSelec
                         >
                             <span className="battle-team-problem-number">{problem.number}</span>
                             <span className="battle-team-problem-title">{problem.title}</span>
-                            <span className={`battle-team-problem-status${isSolved ? ' is-solved' : ''}`}>
-                                {isSolved ? (
-                                    <>
-                                        <span aria-hidden="true">✓</span>
-                                        <span>Completed</span>
-                                    </>
-                                ) : 'Pending'}
-                            </span>
+                            {solvedIds && (
+                                <span className={`battle-team-problem-status${isSolved ? ' is-solved' : ''}`}>
+                                    {isSolved ? (
+                                        <>
+                                            <span aria-hidden="true">✓</span>
+                                            <span>Completed</span>
+                                        </>
+                                    ) : 'Pending'}
+                                </span>
+                            )}
                         </button>
                     );
                 })}
@@ -48,20 +52,20 @@ const TeamProblemList = ({ team, problems, solvedIds, selectedProblemId, onSelec
     );
 };
 
-const TeamProblemBoard = ({ problems, progress, selectedProblemId, onSelect }) => (
+const TeamProblemBoard = ({ problems, progress, selectedProblemId, currentTeam, onSelect }) => (
     <section className="battle-team-board" aria-label="Team problem allocations">
         <TeamProblemList
             team="A"
             problems={problems}
-            solvedIds={progress.A}
-            selectedProblemId={selectedProblemId}
+            solvedIds={progress?.A}
+            selectedProblemId={currentTeam == null || currentTeam === 'A' ? selectedProblemId : null}
             onSelect={onSelect}
         />
         <TeamProblemList
             team="B"
             problems={problems}
-            solvedIds={progress.B}
-            selectedProblemId={selectedProblemId}
+            solvedIds={progress?.B}
+            selectedProblemId={currentTeam == null || currentTeam === 'B' ? selectedProblemId : null}
             onSelect={onSelect}
         />
     </section>

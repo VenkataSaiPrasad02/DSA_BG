@@ -3,12 +3,10 @@
  * ───────────────
  * Fixed-height viewport layout with no footer:
  *
- *  ┌─────────────────────────────────────────┐  ← .header     (60px)
- *  ├─────────────────────────────────────────┤  ← .navbar     (44px)
- *  ├──────────┬──────────────────────────────┤
- *  │  .aside  │         .main               │  ← fill remaining height
- *  │ (220px)  │    (scrollable content)     │
- *  └──────────┴──────────────────────────────┘
+ *  ┌─────────────────────────────────────────┐  ← .header
+ *  ├─────────────────────────────────────────┤
+ *  │         .main                           │  ← selected page content
+ *  └─────────────────────────────────────────┘
  */
 
 *,
@@ -21,11 +19,10 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #101014;
+  background: var(--ds-subtle);
   color: #f2f1f5;
 }
 
-/* Row that contains aside + main */
 .dashboard-body {
   display: flex;
   flex: 1;
@@ -36,7 +33,7 @@
   flex: 1;
   min-width: 0;
   padding: 30px;
-  background: #101014;
+  background: var(--ds-subtle);
 }
 
 /* Scrollbar styling for the main content area */
@@ -45,16 +42,12 @@
 }
 
 .dashboard-main::-webkit-scrollbar-thumb {
-  background-color: #484550;
+  background-color: var(--ds-subtle);
   border-radius: 3px;
 }
 
 @media (max-width: 700px) {
   .dashboard-main {
     padding: 20px 16px 28px;
-  }
-
-  .dashboard-body {
-    flex-direction: column;
   }
 }

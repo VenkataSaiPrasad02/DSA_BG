@@ -18,4 +18,8 @@ public interface ProblemTestCaseRepository extends JpaRepository<ProblemTestCase
     List<ProblemTestCase> findByProblem_ProblemIdAndIsActiveTrueOrderByDisplayOrderAsc(
             Long problemId
     );
+
+    List<ProblemTestCase> findByProblem_ProblemIdAndIsActiveTrueAndIsPublicTrueAndIsHiddenFalseOrderByDisplayOrderAsc(
+            Long problemId
+    );
 }

@@ -14,4 +14,10 @@ public interface ProblemServiceClient {
             @RequestParam("categoryIds") List<Long> categoryIds,
             @RequestParam("difficulty") String difficulty
     );
+
+    @GetMapping("problem/internal/eligible-by-categories")
+    List<Long> getEligibleProblemIdsByCategories(
+            @RequestParam("categories") List<String> categories,
+            @RequestParam("difficulty") String difficulty
+    );
 }

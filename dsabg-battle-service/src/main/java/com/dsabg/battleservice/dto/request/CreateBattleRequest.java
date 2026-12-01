@@ -10,7 +10,7 @@ import java.util.List;
 
 public record CreateBattleRequest(
 
-        @NotNull
+
         Long roomId,
 
         @NotEmpty

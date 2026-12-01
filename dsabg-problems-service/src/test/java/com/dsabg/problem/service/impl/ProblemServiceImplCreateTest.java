@@ -6,6 +6,7 @@ import com.dsabg.problem.dto.request.ProblemRequest;
 import com.dsabg.problem.dto.request.TestCaseRequest;
 import com.dsabg.problem.dto.response.LanguageConfigResponse;
 import com.dsabg.problem.dto.response.ProblemResponse;
+import com.dsabg.problem.dto.response.TestCaseResponse;
 import com.dsabg.problem.entity.Category;
 import com.dsabg.problem.entity.Pattern;
 import com.dsabg.problem.entity.Problem;
@@ -93,6 +94,37 @@ class ProblemServiceImplCreateTest {
         c.setCategoryId(id);
         c.setName(name);
         return c;
+    }
+
+    @Test
+    void runModeFallsBackToPublicProblemExamplesWhenNoPublicTestCasesExist() {
+        ProblemExample firstExample = new ProblemExample();
+        firstExample.setExampleId(57L);
+        firstExample.setInputData("{\"prices\":[7,1,5,3,6,4]}");
+        firstExample.setExpectedOutput("5");
+        firstExample.setDisplayOrder(1);
+        ProblemExample secondExample = new ProblemExample();
+        secondExample.setExampleId(58L);
+        secondExample.setInputData("{\"prices\":[7,6,4,3,1]}");
+        secondExample.setExpectedOutput("0");
+        secondExample.setDisplayOrder(2);
+        when(problemTestCaseRepository
+                .findByProblem_ProblemIdAndIsActiveTrueAndIsPublicTrueAndIsHiddenFalseOrderByDisplayOrderAsc(29L))
+                .thenReturn(List.of());
+        when(problemExampleRepository.findByProblemProblemIdOrderByDisplayOrderAsc(29L))
+                .thenReturn(List.of(firstExample, secondExample));
+
+        List<TestCaseResponse> testCases =
+                problemServiceImpl.getActiveTestCases(29L, "RUN");
+
+        assertEquals(2, testCases.size());
+        assertEquals("{\"prices\":[7,1,5,3,6,4]}", testCases.get(0).getInputData());
+        assertEquals("5", testCases.get(0).getExpectedOutput());
+        assertFalse(testCases.get(0).getIsHidden());
+        assertTrue(testCases.get(0).getIsPublic());
+        assertTrue(testCases.get(0).getIsActive());
+        verify(problemTestCaseRepository, never())
+                .findByProblem_ProblemIdAndIsActiveTrueOrderByDisplayOrderAsc(anyLong());
     }
 
     @Test

@@ -1,0 +1,193 @@
+.matchmaking-page {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    color: #f2f1f5;
+}
+
+.matchmaking-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: #aaa6b2;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.matchmaking-back-link:hover {
+    color: var(--ds-accent);
+}
+
+.matchmaking-card {
+    padding: clamp(24px, 5vw, 42px);
+    border: 1px solid var(--ds-border);
+    border-radius: 16px;
+    background: var(--ds-subtle);
+}
+
+.matchmaking-eyebrow {
+    color: var(--ds-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.6px;
+}
+
+.matchmaking-card h1 {
+    margin: 11px 0 8px;
+    font-size: clamp(27px, 5vw, 38px);
+    letter-spacing: -1px;
+}
+
+.matchmaking-intro {
+    margin: 0;
+    color: #aaa6b2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.matchmaking-player {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    margin-top: 21px;
+    border-bottom: 1px solid var(--ds-border);
+}
+
+.matchmaking-player-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid var(--ds-border);
+    border-radius: 11px;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
+    font-size: 18px;
+}
+
+.matchmaking-player div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.matchmaking-player strong {
+    font-size: 13px;
+}
+
+.matchmaking-player div span {
+    color: #aaa6b2;
+    font-size: 11px;
+}
+
+.matchmaking-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin-top: 19px;
+    border: 1px solid var(--ds-border);
+    border-radius: 11px;
+    background: rgba(16, 16, 20, 0.72);
+}
+
+.matchmaking-status-dot {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: #85818d;
+}
+
+.matchmaking-status--queued .matchmaking-status-dot {
+    background: var(--ds-subtle);
+    box-shadow: none;
+}
+
+.matchmaking-status--matched .matchmaking-status-dot {
+    background: var(--ds-subtle);
+    box-shadow: none;
+}
+
+.matchmaking-status strong {
+    font-size: 12px;
+}
+
+.matchmaking-status p {
+    margin: 5px 0 0;
+    color: #aaa6b2;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.matchmaking-error {
+    padding: 11px 13px;
+    border: 1px solid var(--ds-border);
+    border-radius: 8px;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.matchmaking-battle {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px;
+    margin-top: 14px;
+    border: 1px solid var(--ds-border);
+    border-radius: 10px;
+    background: var(--ds-subtle);
+}
+
+.matchmaking-battle span {
+    color: #aaa6b2;
+    font-size: 10px;
+}
+
+.matchmaking-battle strong {
+    color: var(--ds-muted);
+    font-size: 17px;
+}
+
+.matchmaking-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.matchmaking-primary-button,
+.matchmaking-secondary-button {
+    min-height: 42px;
+    padding: 0 17px;
+    border: 1px solid var(--ds-border);
+    border-radius: 8px;
+    background: var(--ds-subtle);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.matchmaking-secondary-button {
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
+    color: #ddd5e9;
+}
+
+.matchmaking-primary-button:disabled,
+.matchmaking-secondary-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.matchmaking-test-note {
+    margin: 17px 0 0;
+    color: #898591;
+    font-size: 10px;
+    line-height: 1.6;
+}

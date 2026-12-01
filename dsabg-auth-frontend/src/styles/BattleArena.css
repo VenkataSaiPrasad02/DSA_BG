@@ -1,10 +1,10 @@
 .battle-result-preview-button {
     min-height: 32px;
     padding: 0 10px;
-    border: 1px solid #554776;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #211b2e;
-    color: #d7c6ff;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font: inherit;
     font-size: 9px;
     font-weight: 700;
@@ -12,8 +12,8 @@
 }
 
 .battle-result-preview-button:hover {
-    border-color: #9c7ce1;
-    background: #302444;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 .battle-preview-note {
@@ -31,21 +31,21 @@
 .battle-team-card {
     min-width: 0;
     padding: 13px;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 11px;
-    background: #15151b;
+    background: var(--ds-subtle);
 }
 
 .battle-team-card--a {
-    --team-accent: #65aaff;
-    --team-tint: #172539;
-    --team-edge: #315377;
+    --team-accent: var(--ds-accent);
+    --team-tint: var(--ds-subtle);
+    --team-edge: var(--ds-border);
 }
 
 .battle-team-card--b {
-    --team-accent: #ff8290;
-    --team-tint: #301e25;
-    --team-edge: #74434d;
+    --team-accent: var(--ds-muted);
+    --team-tint: var(--ds-subtle);
+    --team-edge: var(--ds-border);
 }
 
 .battle-team-heading {
@@ -88,9 +88,9 @@
     align-items: center;
     gap: 8px;
     padding: 8px 9px;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #19181f;
+    background: var(--ds-subtle);
     color: #e8e5ee;
     text-align: left;
     cursor: pointer;
@@ -108,7 +108,7 @@
 }
 
 .battle-team-problem--solved {
-    background-image: linear-gradient(90deg, rgba(55, 134, 91, 0.13), transparent 75%);
+    background-image: none;
 }
 
 .battle-team-problem-number {
@@ -135,7 +135,7 @@
 }
 
 .battle-team-problem-status.is-solved {
-    color: #84d9a5;
+    color: var(--ds-muted);
     font-weight: 700;
 }
 
@@ -145,13 +145,13 @@
     height: 14px;
     place-items: center;
     border-radius: 50%;
-    background: #214a34;
+    background: var(--ds-text);
 }
 
 .battle-editor-problem-context {
     overflow: hidden;
     max-width: 32%;
-    color: #c6b3f2;
+    color: var(--ds-muted);
     font-size: 9px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -174,7 +174,7 @@
 
 .battle-problem-example {
     padding: 8px 0;
-    border-top: 1px solid #302d38;
+    border-top: 1px solid var(--ds-border);
 }
 
 .battle-problem-example:first-of-type {
@@ -187,7 +187,7 @@
 }
 
 .battle-problem-example code {
-    color: #d5c6f4;
+    color: var(--ds-muted);
     overflow-wrap: anywhere;
 }
 
@@ -200,8 +200,7 @@
     padding: 24px clamp(16px, 4vw, 48px) 36px;
     overflow: hidden;
     background:
-        radial-gradient(ellipse at 50% 4%, rgba(84, 61, 133, 0.3), transparent 45%),
-        #101014;
+        var(--ds-subtle);
     color: #f2f1f5;
 }
 
@@ -231,35 +230,34 @@
     width: min(100%, 980px);
     padding: clamp(24px, 5vw, 42px) 20px 27px;
     overflow: hidden;
-    border: 1px solid #414052;
+    border: 1px solid var(--ds-border);
     border-radius: 18px;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(134, 100, 206, 0.23), transparent 60%),
-        linear-gradient(145deg, #211e2c, #17161d 70%);
+        var(--ds-subtle);
     text-align: center;
     animation: battle-result-enter 0.55s ease-out both;
 }
 
 .battle-result-hero--a {
-    border-color: #56467b;
+    border-color: var(--ds-border);
 }
 
 .battle-result-hero--b {
-    border-color: #74434d;
+    border-color: var(--ds-border);
 }
 
 .battle-result-confetti {
     position: absolute;
     top: 16px;
     right: 8%;
-    color: #d3b86e;
+    color: var(--ds-muted);
     font-size: 27px;
     animation: battle-result-sparkle 2.4s ease-in-out infinite;
 }
 
 .battle-result-eyebrow,
 .battle-mvp-label {
-    color: #c7b4e8;
+    color: var(--ds-muted);
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 1.8px;
@@ -267,12 +265,12 @@
 
 .battle-result-hero h2 {
     margin: 10px 0 3px;
-    color: #f4e3a9;
+    color: var(--ds-muted);
     font-size: clamp(34px, 7vw, 58px);
     font-weight: 900;
     letter-spacing: 0.1em;
     line-height: 1.05;
-    text-shadow: 0 0 28px rgba(234, 194, 98, 0.25);
+    text-shadow: none;
 }
 
 .battle-result-hero > p {
@@ -282,7 +280,7 @@
 }
 
 .battle-result-hero > p strong {
-    color: #ded0ff;
+    color: var(--ds-muted);
 }
 
 .battle-result-score {
@@ -297,7 +295,7 @@
 }
 
 .battle-result-score-divider {
-    color: #716c7b;
+    color: var(--ds-muted);
     font-size: 22px;
 }
 
@@ -320,24 +318,24 @@
 .battle-mvp-card {
     min-width: 0;
     padding: 15px;
-    border: 1px solid #37333e;
+    border: 1px solid var(--ds-border);
     border-radius: 12px;
-    background: linear-gradient(145deg, #1b1a21, #15151b);
+    background: var(--ds-subtle);
     animation: battle-result-enter 0.6s ease-out both;
 }
 
 .battle-mvp-card--winner {
-    border-color: #665237;
-    box-shadow: 0 0 24px rgba(201, 164, 87, 0.08);
+    border-color: var(--ds-border);
+    box-shadow: none;
     animation-delay: 0.08s;
 }
 
 .battle-mvp-card--a {
-    --mvp-accent: #76b6ff;
+    --mvp-accent: var(--ds-accent);
 }
 
 .battle-mvp-card--b {
-    --mvp-accent: #ff8793;
+    --mvp-accent: var(--ds-muted);
 }
 
 .battle-mvp-team-row,
@@ -363,13 +361,13 @@
 }
 
 .battle-team-victory-badge {
-    background: #3a3020;
-    color: #edd28e;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
 }
 
 .battle-team-defeat-badge {
-    background: #302a34;
-    color: #b7adca;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
 }
 
 .battle-mvp-content {
@@ -383,9 +381,9 @@
     height: 48px;
     flex: 0 0 auto;
     place-items: center;
-    border: 2px solid color-mix(in srgb, var(--mvp-accent) 55%, #35313d);
+    border: 1px solid var(--ds-border);
     border-radius: 50%;
-    background: color-mix(in srgb, var(--mvp-accent) 16%, #1b1a21);
+    background: var(--ds-subtle);
     color: var(--mvp-accent);
     font-size: 14px;
     font-weight: 800;
@@ -397,7 +395,7 @@
 }
 
 .battle-mvp-label {
-    color: #d6bd78;
+    color: var(--ds-muted);
     font-size: 8px;
     letter-spacing: 1px;
 }
@@ -418,16 +416,16 @@
 
 .battle-mvp-crown {
     align-self: flex-start;
-    color: #e5ca7a;
+    color: var(--ds-muted);
     font-size: 19px;
 }
 
 .battle-result-summary {
     width: min(100%, 980px);
     padding: 15px 17px;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 11px;
-    background: #15151b;
+    background: var(--ds-subtle);
 }
 
 .battle-result-summary h2 {
@@ -455,7 +453,7 @@
 .battle-result-summary dd {
     overflow: hidden;
     margin: 5px 0 0;
-    color: #ded0ff;
+    color: var(--ds-muted);
     font-size: 11px;
     font-weight: 700;
     text-overflow: ellipsis;
@@ -471,10 +469,10 @@
 .battle-result-return {
     min-height: 36px;
     padding: 0 14px;
-    border: 1px solid #51445d;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #211c2c;
-    color: #d7c6ff;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font: inherit;
     font-size: 10px;
     font-weight: 700;
@@ -482,8 +480,8 @@
 }
 
 .battle-result-return:hover {
-    border-color: #9272d3;
-    background: #302444;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 @keyframes battle-result-enter {

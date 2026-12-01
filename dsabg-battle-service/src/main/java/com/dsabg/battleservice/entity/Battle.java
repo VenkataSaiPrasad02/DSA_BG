@@ -28,7 +28,7 @@ public class Battle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long battleId;
 
-    @Column(nullable = false)
+
     private Long roomId;
 
     @Column(nullable = false)

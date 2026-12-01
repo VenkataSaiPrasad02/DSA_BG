@@ -12,6 +12,8 @@ const Dashboard = () => {
     const [error, setError] = useState('');
 
     useEffect(() => {
+        if (!user) return undefined;
+
         let active = true;
 
         getMyProfile()
@@ -33,19 +35,21 @@ const Dashboard = () => {
         return () => {
             active = false;
         };
-    }, []);
+    }, [user]);
 
+    const visibleProfile = user ? profile : null;
+    const visibleError = user ? error : '';
     const displayName =
-        profile?.displayName ||
+        visibleProfile?.displayName ||
         user?.userName ||
         user?.email?.split('@')[0] ||
         'Player';
 
     const stats = [
-        { label: 'Battles played', value: profile?.battlesPlayed },
-        { label: 'Wins', value: profile?.wins },
-        { label: 'Problems solved', value: profile?.problemsSolved },
-        { label: 'Current level', value: profile?.level },
+        { label: 'Battles played', value: visibleProfile?.battlesPlayed },
+        { label: 'Wins', value: visibleProfile?.wins },
+        { label: 'Problems solved', value: visibleProfile?.problemsSolved },
+        { label: 'Current level', value: visibleProfile?.level },
     ];
 
     return (
@@ -85,12 +89,12 @@ const Dashboard = () => {
                     </div>
                     <Link className="dashboard-text-link" to="/profile">View profile <span aria-hidden="true">↗</span></Link>
                 </div>
-                {error && <p className="dashboard-inline-error" role="alert">{error}</p>}
+                {visibleError && <p className="dashboard-inline-error" role="alert">{visibleError}</p>}
                 <div className="dashboard-stats-grid" aria-live="polite">
                     {stats.map(({ label, value }) => (
                         <article className="dashboard-stat-card" key={label}>
                             <span>{label}</span>
-                            <strong>{loading ? '…' : value ?? '—'}</strong>
+                            <strong>{user && loading ? '…' : value ?? '—'}</strong>
                         </article>
                     ))}
                 </div>
@@ -104,22 +108,22 @@ const Dashboard = () => {
                     </div>
                 </div>
                 <div className="dashboard-mode-grid">
-                    <button className="dashboard-mode-card" type="button" disabled>
+                    <Link to="/practice" className="dashboard-mode-card dashboard-mode-card--active">
                         <span className="dashboard-mode-card-icon" aria-hidden="true">&lt;/&gt;</span>
                         <span className="dashboard-mode-card-copy">
                             <strong>Practice</strong>
-                            <small>Sharpen your problem-solving skills.</small>
+                            <small>Browse patterns and sharpen your problem-solving skills.</small>
                         </span>
-                        <span className="dashboard-mode-card-status">Coming soon</span>
-                    </button>
-                    <button className="dashboard-mode-card" type="button" disabled>
+                        <span className="dashboard-mode-card-status">Explore problems <span aria-hidden="true">↗</span></span>
+                    </Link>
+                    <Link to="/matchmaking" className="dashboard-mode-card dashboard-mode-card--active">
                         <span className="dashboard-mode-card-icon" aria-hidden="true">⚔</span>
                         <span className="dashboard-mode-card-copy">
                             <strong>1v1 With Randoms</strong>
-                            <small>Find an opponent and compete head-to-head.</small>
+                            <small>Join the queue and get matched with a nearby-level opponent.</small>
                         </span>
-                        <span className="dashboard-mode-card-status">Coming soon</span>
-                    </button>
+                        <span className="dashboard-mode-card-status">Find a match <span aria-hidden="true">↗</span></span>
+                    </Link>
                     <Link to="/custom-rooms" className="dashboard-mode-card dashboard-mode-card--active">
                         <span className="dashboard-mode-card-icon" aria-hidden="true">▤</span>
                         <span className="dashboard-mode-card-copy">

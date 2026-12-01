@@ -29,4 +29,6 @@ public interface RoomService {
 
     void startBattle(Long roomCode, String userId);
 
+    void completeBattle(Long roomCode, String userId, Long battleId);
+
 }

@@ -4,8 +4,10 @@ import com.dsabg.customroom.entity.Room;
 import com.dsabg.customroom.entity.RoomMember;
 import com.dsabg.customroom.entity.enums.RoomStatus;
 import com.dsabg.customroom.entity.enums.Team;
+import com.dsabg.customroom.client.BattleClient;
 import com.dsabg.customroom.dto.request.CreateRoomRequest;
 import com.dsabg.customroom.dto.request.SwitchPositionRequest;
+import com.dsabg.customroom.dto.response.BattleResponse;
 import com.dsabg.customroom.dto.response.RoomEvent;
 import com.dsabg.customroom.dto.response.RoomResponse;
 import com.dsabg.customroom.repository.RoomMemberRepository;
@@ -52,6 +54,9 @@ class RoomServiceImplTest {
 
     @Mock
     private PasswordEncoderUtil passwordEncoderUtil;
+
+    @Mock
+    private BattleClient battleClient;
 
     @InjectMocks
     private RoomServiceImpl roomService;
@@ -226,6 +231,42 @@ class RoomServiceImplTest {
                 roomService.joinRoom(12345L, "player-1", "Player One", null));
 
         verify(roomMemberRepository, never()).save(any(RoomMember.class));
+    }
+
+    @Test
+    void completedBattleReturnsRoomToWaitingAndNotifiesParticipants() {
+        requestedRoom.setHostUserId("room-host");
+        requestedRoom.setStatus(RoomStatus.IN_BATTLE);
+        when(roomRepository.findByRoomCodeForUpdate(12345L))
+                .thenReturn(Optional.of(requestedRoom));
+        when(battleClient.getBattleResults(987L)).thenReturn(
+                new BattleResponse(987L, 12345L, 1, 1, "COMPLETED", null)
+        );
+
+        roomService.completeBattle(12345L, "room-host", 987L);
+
+        assertEquals(RoomStatus.WAITING, requestedRoom.getStatus());
+        ArgumentCaptor<RoomEvent> eventCaptor = ArgumentCaptor.forClass(RoomEvent.class);
+        verify(applicationEventPublisher).publishEvent(eventCaptor.capture());
+        assertEquals("ROOM_UPDATED", eventCaptor.getValue().eventType());
+        assertEquals(12345L, eventCaptor.getValue().roomCode());
+    }
+
+    @Test
+    void incompleteBattleDoesNotResetRoom() {
+        requestedRoom.setHostUserId("room-host");
+        requestedRoom.setStatus(RoomStatus.IN_BATTLE);
+        when(roomRepository.findByRoomCodeForUpdate(12345L))
+                .thenReturn(Optional.of(requestedRoom));
+        when(battleClient.getBattleResults(987L)).thenReturn(
+                new BattleResponse(987L, 12345L, 1, 1, "IN_PROGRESS", null)
+        );
+
+        assertThrows(ResponseStatusException.class,
+                () -> roomService.completeBattle(12345L, "room-host", 987L));
+
+        assertEquals(RoomStatus.IN_BATTLE, requestedRoom.getStatus());
+        verify(applicationEventPublisher, never()).publishEvent(any());
     }
 
     @Test

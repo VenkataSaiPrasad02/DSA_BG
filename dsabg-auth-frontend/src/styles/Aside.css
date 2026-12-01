@@ -1,8 +1,8 @@
 .aside {
   width: 220px;
   min-width: 220px;
-  background-color: #141419;
-  border-right: 1px solid #292830;
+  background-color: var(--ds-subtle);
+  border-right: 1px solid var(--ds-border);
   padding: 20px 0;
   display: flex;
   flex-direction: column;
@@ -18,7 +18,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 16px 20px;
-  border-bottom: 1px solid #292830;
+  border-bottom: 1px solid var(--ds-border);
   margin-bottom: 12px;
 }
 
@@ -26,7 +26,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #8b5cf6;
+  background-color: var(--ds-subtle);
   color: #fff;
   font-size: 20px;
   font-weight: bold;
@@ -72,14 +72,14 @@
 }
 
 .aside-link:hover {
-  background-color: #1f1d25;
+  background-color: var(--ds-subtle);
   color: #e9e5f0;
 }
 
 .aside-link--active {
-  background-color: rgba(139, 92, 246, 0.12);
-  color: #d1c1ff;
-  border-left-color: #a78bfa;
+  background-color: var(--ds-subtle);
+  color: var(--ds-muted);
+  border-left-color: var(--ds-border);
   font-weight: 600;
 }
 
@@ -102,7 +102,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     border-right: 0;
-    border-bottom: 1px solid #292830;
+    border-bottom: 1px solid var(--ds-border);
   }
 
   .aside-user {

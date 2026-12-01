@@ -17,7 +17,7 @@
 .social-eyebrow {
     display: inline-block;
     margin-bottom: 9px;
-    color: #bba2ff;
+    color: var(--ds-muted);
     font-size: 10px;
     font-weight: 750;
     letter-spacing: 1.6px;
@@ -41,9 +41,9 @@
 .social-search {
     max-width: 760px;
     padding: 22px;
-    border: 1px solid #2d2b34;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
-    background: #15151b;
+    background: var(--ds-subtle);
 }
 
 .social-search label {
@@ -64,10 +64,10 @@
     min-width: 0;
     min-height: 44px;
     padding: 0 13px;
-    border: 1px solid #383640;
+    border: 1px solid var(--ds-border);
     border-radius: 8px;
     outline: none;
-    background: #101014;
+    background: var(--ds-subtle);
     color: #f1eff5;
     font-size: 13px;
 }
@@ -77,8 +77,8 @@
 }
 
 .social-search input:focus {
-    border-color: #8b5cf6;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.13);
+    border-color: var(--ds-accent);
+    box-shadow: none;
 }
 
 .social-primary-button,
@@ -88,9 +88,9 @@
     align-items: center;
     justify-content: center;
     padding: 0 14px;
-    border: 1px solid #8b5cf6;
+    border: 1px solid var(--ds-border);
     border-radius: 8px;
-    background: #8b5cf6;
+    background: var(--ds-subtle);
     color: #fff;
     font-size: 12px;
     font-weight: 700;
@@ -102,19 +102,19 @@
 
 .social-primary-button:hover:not(:disabled) {
     transform: translateY(-1px);
-    border-color: #a78bfa;
-    background: #7c3aed;
+    border-color: var(--ds-border);
+    background: var(--ds-text);
 }
 
 .social-secondary-button {
-    border-color: #393640;
-    background: #1a191f;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
     color: #dedbe5;
 }
 
 .social-secondary-button:hover:not(:disabled) {
-    border-color: #71628e;
-    background: #211e29;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 .social-primary-button:disabled,
@@ -131,22 +131,22 @@
     max-width: 760px;
     padding: 12px 14px;
     margin: 16px 0;
-    border: 1px solid #42365d;
+    border: 1px solid var(--ds-border);
     border-radius: 9px;
-    background: #191620;
-    color: #d6c8f9;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font-size: 12px;
     line-height: 1.6;
 }
 
 .social-message--error {
-    border-color: #534352;
+    border-color: var(--ds-border);
     color: #e3c9e0;
 }
 
 .social-message--success {
-    border-color: #4a3d68;
-    color: #d1c1ff;
+    border-color: var(--ds-border);
+    color: var(--ds-muted);
 }
 
 .player-card,
@@ -157,9 +157,9 @@
     max-width: 900px;
     padding: 20px;
     margin-top: 18px;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
-    background: #15151b;
+    background: var(--ds-subtle);
 }
 
 .player-avatar {
@@ -169,10 +169,10 @@
     flex: 0 0 66px;
     place-items: center;
     overflow: hidden;
-    border: 1px solid #7259a2;
+    border: 1px solid var(--ds-border);
     border-radius: 17px;
-    background: #272033;
-    color: #ddceff;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font-size: 24px;
     font-weight: 800;
 }
@@ -221,9 +221,9 @@
 
 .relationship-pill {
     padding: 4px 8px;
-    border: 1px solid #46375e;
+    border: 1px solid var(--ds-border);
     border-radius: 99px;
-    color: #cbb8f8;
+    color: var(--ds-muted);
     font-size: 10px;
 }
 
@@ -242,7 +242,7 @@
     justify-content: center;
     padding: 35px 20px;
     margin-top: 20px;
-    border: 1px dashed #393540;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
     background: rgba(21, 21, 27, 0.52);
     text-align: center;
@@ -254,10 +254,10 @@
     height: 47px;
     margin-bottom: 15px;
     place-items: center;
-    border: 1px solid #594579;
+    border: 1px solid var(--ds-border);
     border-radius: 14px;
-    background: rgba(139, 92, 246, 0.12);
-    color: #c4b5fd;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font-size: 23px;
 }
 
@@ -296,11 +296,11 @@
 }
 
 .social-list-info a:hover {
-    color: #c4b5fd;
+    color: var(--ds-muted);
 }
 
 .social-loading {
-    color: #b2a9c4;
+    color: var(--ds-muted);
     font-size: 13px;
 }
 
@@ -308,7 +308,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: #c4b5fd;
+    color: var(--ds-muted);
     font-size: inherit;
     text-decoration: underline;
     cursor: pointer;
@@ -326,9 +326,9 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 19px;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
-    background: #15151b;
+    background: var(--ds-subtle);
     color: #f1eff5;
     text-decoration: none;
     transition: border-color 150ms ease, transform 150ms ease;
@@ -336,7 +336,7 @@
 
 .friend-tile:hover {
     transform: translateY(-2px);
-    border-color: #7259a2;
+    border-color: var(--ds-border);
 }
 
 .friend-tile strong {
@@ -367,7 +367,7 @@
 
 .friend-tile-link {
     margin-top: 16px;
-    color: #c4b5fd;
+    color: var(--ds-muted);
     font-size: 11px;
 }
 
@@ -382,11 +382,10 @@
     align-items: center;
     justify-content: center;
     padding: 36px;
-    border: 1px solid #322d3b;
+    border: 1px solid var(--ds-border);
     border-radius: 16px;
     background:
-        radial-gradient(ellipse at 50% 5%, rgba(139, 92, 246, 0.13), transparent 45%),
-        #15151b;
+        var(--ds-subtle);
     text-align: center;
 }
 
@@ -396,11 +395,11 @@
     height: 65px;
     margin-bottom: 19px;
     place-items: center;
-    border: 1px solid #624b88;
+    border: 1px solid var(--ds-border);
     border-radius: 18px;
-    background: rgba(139, 92, 246, 0.14);
-    box-shadow: 0 0 32px rgba(139, 92, 246, 0.13);
-    color: #d1c1ff;
+    background: var(--ds-subtle);
+    box-shadow: none;
+    color: var(--ds-muted);
     font-family: ui-monospace, Consolas, monospace;
     font-size: 19px;
     font-weight: 800;
@@ -429,7 +428,7 @@
 }
 
 .social-text-link {
-    color: #c4b5fd;
+    color: var(--ds-muted);
     font-size: 12px;
     text-decoration: none;
 }

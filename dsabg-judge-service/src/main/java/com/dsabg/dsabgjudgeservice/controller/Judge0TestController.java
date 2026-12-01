@@ -1,6 +1,7 @@
 
 package com.dsabg.dsabgjudgeservice.controller;
 
+import com.dsabg.dsabgjudgeservice.dto.request.Judge0SubmissionRequest;
 import com.dsabg.dsabgjudgeservice.dto.response.Judge0SubmissionResponse;
 import com.dsabg.dsabgjudgeservice.service.Judge0Service;
 import lombok.RequiredArgsConstructor;
@@ -13,21 +14,27 @@ public class Judge0TestController {
 
     private final Judge0Service judge0Service;
 
-    @GetMapping("/execute")
-    public Judge0SubmissionResponse execute() {
+    /**
+     * Execute arbitrary source code via Judge0.
+     * Accepts source code, language ID, and optional stdin as request parameters.
+     */
+    @PostMapping("/execute")
+    public Judge0SubmissionResponse execute(@RequestBody Judge0SubmissionRequest request) {
 
-        String sourceCode = """
-                public class Main {
-                    public static void main(String[] args) {
-                        System.out.println("Hello Judge0");
-                    }
-                }
-                """;
+        if (request.getSource_code() == null || request.getSource_code().isBlank()) {
+            throw new IllegalArgumentException("Source code is required");
+        }
+        if (request.getLanguage_id() == null) {
+            throw new IllegalArgumentException("Language ID is required");
+        }
+
+
+        String stdin = request.getStdin() != null ? request.getStdin() : "";
 
         return judge0Service.execute(
-                sourceCode,
-                62,
-                ""
+                request.getSource_code(),
+                request.getLanguage_id(),
+                stdin
         );
     }
 }

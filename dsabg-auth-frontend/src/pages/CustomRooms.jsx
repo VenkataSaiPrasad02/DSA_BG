@@ -643,6 +643,34 @@ const CustomRooms = () => {
                         return;
                     }
 
+                    if (eventType === 'BATTLE_STARTED') {
+                        if (
+                            typeof event.battleId !== 'string'
+                            || !/^\d+$/.test(event.battleId)
+                        ) {
+                            setCountdownStartedAt(null);
+                            const message = 'The server confirmed battle start without a valid battle ID. Refresh the room and try again.';
+                            refreshRoom().finally(() => setRoomError(message));
+                            return;
+                        }
+
+                        setCountdownStartedAt(null);
+                        setRoomError('');
+                        navigate(`/battle-workspace/${activeRoomCode}`, {
+                            replace: true,
+                            state: { battleId: event.battleId },
+                        });
+                        return;
+                    }
+
+                    if (eventType === 'BATTLE_START_FAILED') {
+                        setCountdownStartedAt(null);
+                        const message = event.message
+                            || 'The battle could not start. Check the room settings and try again.';
+                        refreshRoom().finally(() => setRoomError(message));
+                        return;
+                    }
+
                     if (eventType === 'ROOM_CLOSED') {
                         roomRefreshSequence.current += 1;
                         roomRef.current = null;
@@ -1059,10 +1087,6 @@ const CustomRooms = () => {
                 {roomStatus === 'COUNTDOWN' && countdownStartedAt === null ? (
                     <p className="rooms-notice" role="status">
                         Countdown is in progress. Waiting for the synchronized countdown event.
-                    </p>
-                ) : roomStatus === 'IN_BATTLE' ? (
-                    <p className="rooms-notice" role="status">
-                        The server confirmed the battle has started. A battle workspace is not available in this frontend yet.
                     </p>
                 ) : null}
 

@@ -1,11 +1,13 @@
 package com.dsabg.customroom.controller;
 
 import com.dsabg.customroom.dto.request.CreateRoomRequest;
+import com.dsabg.customroom.dto.request.CompleteBattleRequest;
 import com.dsabg.customroom.dto.request.JoinRoomRequest;
 import com.dsabg.customroom.dto.request.SwitchPositionRequest;
 import com.dsabg.customroom.dto.response.RoomResponse;
 import com.dsabg.customroom.entity.Room;
 import com.dsabg.customroom.service.RoomService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -94,5 +96,15 @@ public class RoomController {
         roomService.startBattle(roomCode, userId);
 
         return ResponseEntity.status(HttpStatus.ACCEPTED).build();
+    }
+
+    @PostMapping("/{roomCode}/complete")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void completeBattle(
+            @PathVariable Long roomCode,
+            @RequestHeader("X-User-Id") String userId,
+            @Valid @RequestBody CompleteBattleRequest request
+    ) {
+        roomService.completeBattle(roomCode, userId, request.battleId());
     }
 }

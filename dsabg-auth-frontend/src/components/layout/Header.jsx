@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import '../../styles/Header.css';
 
@@ -17,10 +17,10 @@ const Header = () => {
 
     return (
         <header className="header">
-            <div className="header-brand">
+            <Link to="/" className="header-brand" aria-label="DSABG home">
                 <span className="header-brand-icon" aria-hidden="true">⚔</span>
                 <span className="header-brand-name">DSABG<span> / ARENA</span></span>
-            </div>
+            </Link>
 
             <div className="header-user">
                 {(user?.userName || user?.email) && (
@@ -28,14 +28,18 @@ const Header = () => {
                         {user.userName || user.email}
                     </span>
                 )}
-                <button
-                    type="button"
-                    className="header-logout-btn"
-                    onClick={handleLogout}
-                    aria-label="Log out"
-                >
-                    Logout
-                </button>
+                {user ? (
+                    <button
+                        type="button"
+                        className="header-logout-btn"
+                        onClick={handleLogout}
+                        aria-label="Log out"
+                    >
+                        Logout
+                    </button>
+                ) : (
+                    <Link className="header-logout-btn" to="/login">Sign in</Link>
+                )}
             </div>
         </header>
     );

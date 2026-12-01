@@ -7,10 +7,12 @@ import '../../styles/Navbar.css';
  * Only includes routes that actually exist in the current project.
  */
 const NAV_ITEMS = [
-    { to: '/dashboard', label: 'Dashboard' },
-    { to: '/battles', label: 'Battle lobby' },
-    { to: '/custom-rooms', label: 'Custom rooms' },
+    { to: '/', label: 'Home' },
     { to: '/practice', label: 'Practice' },
+    { to: '/problems', label: 'Problems' },
+    { to: '/battles', label: 'Battle lobby' },
+    { to: '/matchmaking', label: 'Matchmaking' },
+    { to: '/custom-rooms', label: 'Custom rooms' },
     { to: '/friends', label: 'Players' },
     { to: '/friends/list', label: 'Friends' },
     { to: '/profile', label: 'Profile' },
@@ -24,7 +26,7 @@ const Navbar = () => {
                     <li key={to} className="navbar-item">
                         <NavLink
                             to={to}
-                            end={to === '/dashboard'}
+                            end={to === '/'}
                             className={({ isActive }) =>
                                 `navbar-link${isActive ? ' navbar-link--active' : ''}`
                             }

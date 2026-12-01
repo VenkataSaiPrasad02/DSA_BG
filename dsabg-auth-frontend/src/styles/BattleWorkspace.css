@@ -5,8 +5,7 @@
     gap: 18px;
     padding: 22px clamp(16px, 3vw, 42px) 30px;
     background:
-        radial-gradient(ellipse at 18% 0%, rgba(80, 52, 124, 0.18), transparent 38%),
-        #101014;
+        var(--ds-subtle);
     color: #f2f1f5;
 }
 
@@ -40,7 +39,7 @@
 
 .battle-workspace-back,
 .battle-workspace-link {
-    color: #c4b1f5;
+    color: var(--ds-muted);
     font-size: 12px;
     font-weight: 650;
     text-decoration: none;
@@ -52,7 +51,7 @@
 }
 
 .battle-workspace-eyebrow {
-    color: #bba2ff;
+    color: var(--ds-muted);
     font-size: 9px;
     font-weight: 750;
     letter-spacing: 1.6px;
@@ -79,30 +78,43 @@
 .battle-exit-button {
     min-height: 34px;
     padding: 0 13px;
-    border: 1px solid #88464f;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #351d23;
-    color: #ffd5d8;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font: inherit;
     font-weight: 750;
     cursor: pointer;
 }
 
 .battle-exit-button:hover {
-    border-color: #c76c77;
-    background: #49232a;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 .battle-exit-button:focus-visible,
 .battle-exit-dialog button:focus-visible {
-    outline: 2px solid #d5bdff;
+    outline: 2px solid var(--ds-accent);
     outline-offset: 3px;
 }
 
 .battle-exit-error {
     margin: -8px 0 0;
-    color: #ff9ca5;
+    color: var(--ds-muted);
     font-size: 12px;
+}
+
+.battle-result-connection {
+    margin: -8px 0 0;
+    color: var(--ds-muted);
+    font-size: 11px;
+}
+
+.battle-result-auto-return,
+.battle-result-mvp-empty {
+    margin: 0;
+    color: #9793a0;
+    font-size: 11px;
 }
 
 .battle-exit-dialog-backdrop {
@@ -118,9 +130,9 @@
 .battle-exit-dialog {
     width: min(100%, 400px);
     padding: 22px;
-    border: 1px solid #423d4b;
+    border: 1px solid var(--ds-border);
     border-radius: 12px;
-    background: #19181f;
+    background: var(--ds-subtle);
     box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5);
 }
 
@@ -146,9 +158,9 @@
 .battle-exit-dialog button {
     min-height: 35px;
     padding: 0 13px;
-    border: 1px solid #403c49;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #211f27;
+    background: var(--ds-subtle);
     color: #dedbe5;
     font: inherit;
     font-size: 11px;
@@ -162,8 +174,8 @@
 }
 
 .battle-exit-dialog .battle-exit-confirm {
-    border-color: #88464f;
-    background: #592830;
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
     color: #ffe4e6;
 }
 
@@ -171,7 +183,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #c6f0d7;
+    color: var(--ds-muted);
     font-family: inherit;
     font-weight: 750;
 }
@@ -180,8 +192,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #60d394;
-    box-shadow: 0 0 12px rgba(96, 211, 148, 0.7);
+    background: var(--ds-subtle);
+    box-shadow: none;
 }
 
 .battle-session-strip {
@@ -189,9 +201,9 @@
     grid-template-columns: minmax(140px, 0.7fr) minmax(190px, 0.9fr) minmax(240px, 1.5fr);
     gap: 1px;
     overflow: hidden;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 12px;
-    background: #302d38;
+    background: var(--ds-subtle);
 }
 
 .battle-session-stat {
@@ -200,7 +212,7 @@
     flex-direction: column;
     gap: 7px;
     padding: 13px 16px;
-    background: #17161d;
+    background: var(--ds-subtle);
 }
 
 .battle-session-stat > span {
@@ -220,7 +232,7 @@
 }
 
 .battle-opponents > strong {
-    color: #d3c4f7;
+    color: var(--ds-muted);
 }
 
 .battle-workspace-grid {
@@ -235,9 +247,9 @@
 .battle-coding-panel {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #302d38;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
-    background: #15151b;
+    background: var(--ds-subtle);
 }
 
 .battle-problem-panel {
@@ -248,7 +260,7 @@
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 15px;
-    border-bottom: 1px solid #2c2933;
+    border-bottom: 1px solid var(--ds-border);
 }
 
 .battle-panel-heading h2 {
@@ -260,9 +272,9 @@
 .battle-data-badge,
 .battle-output-heading > span {
     padding: 5px 7px;
-    border: 1px solid #51445d;
+    border: 1px solid var(--ds-border);
     border-radius: 6px;
-    color: #c7b4e8;
+    color: var(--ds-muted);
     font-size: 8px;
     font-weight: 750;
     letter-spacing: 0.8px;
@@ -284,10 +296,10 @@
     width: 46px;
     height: 46px;
     place-items: center;
-    border: 1px solid #51436a;
+    border: 1px solid var(--ds-border);
     border-radius: 13px;
-    background: #211c2c;
-    color: #c8b3fa;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
     font-family: ui-monospace, Consolas, monospace;
     font-size: 15px;
     font-weight: 750;
@@ -321,9 +333,9 @@
 .battle-problem-section {
     min-width: 0;
     padding: 12px;
-    border: 1px solid #2c2933;
+    border: 1px solid var(--ds-border);
     border-radius: 8px;
-    background: #121217;
+    background: var(--ds-subtle);
 }
 
 .battle-problem-section h3 {
@@ -343,8 +355,8 @@
     min-height: 48px;
     gap: 10px;
     padding: 8px 12px;
-    border-bottom: 1px solid #302d38;
-    background: #19181f;
+    border-bottom: 1px solid var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 .battle-editor-toolbar label {
@@ -356,9 +368,9 @@
 .battle-editor-toolbar select {
     min-height: 30px;
     padding: 0 25px 0 9px;
-    border: 1px solid #3b3744;
+    border: 1px solid var(--ds-border);
     border-radius: 6px;
-    background: #111116;
+    background: var(--ds-subtle);
     color: #e7e3ed;
     font-size: 10px;
 }
@@ -391,8 +403,8 @@
     justify-content: flex-end;
     gap: 9px;
     padding: 9px 12px;
-    border-top: 1px solid #302d38;
-    background: #19181f;
+    border-top: 1px solid var(--ds-border);
+    background: var(--ds-subtle);
 }
 
 .battle-editor-actions > span {
@@ -404,26 +416,125 @@
 .battle-editor-actions button {
     min-height: 33px;
     padding: 0 12px;
-    border: 1px solid #403c49;
+    border: 1px solid var(--ds-border);
     border-radius: 7px;
-    background: #211f27;
-    color: #aaa6b1;
+    background: var(--ds-subtle);
+    color: #dedbe5;
     font-size: 10px;
     font-weight: 700;
-    cursor: not-allowed;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.battle-editor-actions button:hover:not(:disabled) {
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
+}
+
+.battle-editor-actions button:disabled {
+    cursor: wait;
     opacity: 0.65;
 }
 
 .battle-editor-actions .battle-submit-button {
-    border-color: #644ca0;
-    background: #40305e;
-    color: #ded0ff;
+    border-color: var(--ds-border);
+    background: var(--ds-text);
+    color: var(--ds-muted);
 }
 
 .battle-output-panel {
     padding: 14px;
-    border-top: 1px solid #302d38;
-    background: #121217;
+    border-top: 1px solid var(--ds-border);
+    background: var(--ds-subtle);
+}
+
+.battle-output-panel > p {
+    color: #a7a3af;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.battle-execution-error {
+    padding: 9px 10px;
+    border: 1px solid var(--ds-border);
+    border-radius: 6px;
+    background: var(--ds-subtle);
+    color: var(--ds-muted);
+}
+
+.battle-execution-notice {
+    color: var(--ds-muted);
+}
+
+.battle-execution-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin: 10px 0;
+    padding: 10px;
+    border: 1px solid var(--ds-border);
+    border-radius: 6px;
+    background: var(--ds-subtle);
+    color: #aaa6b1;
+    font-size: 10px;
+}
+
+.battle-execution-summary strong {
+    color: var(--ds-muted);
+}
+
+.battle-test-case-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.battle-test-case {
+    padding: 10px;
+    border: 1px solid var(--ds-border);
+    border-left: 1px solid var(--ds-border);
+    border-radius: 6px;
+    background: var(--ds-subtle);
+}
+
+.battle-test-case.is-passed {
+    border-left-color: var(--ds-border);
+}
+
+.battle-test-case > header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaa6b1;
+    font-size: 10px;
+}
+
+.battle-test-case.is-passed > header span {
+    color: var(--ds-muted);
+}
+
+.battle-test-case.is-failed > header span {
+    color: var(--ds-muted);
+}
+
+.battle-test-case h3 {
+    margin: 9px 0 4px;
+    color: #aaa6b1;
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.battle-test-case pre {
+    overflow: auto;
+    max-height: 140px;
+    margin: 0;
+    padding: 8px;
+    border-radius: 4px;
+    background: var(--ds-subtle);
+    color: #e7e3ed;
+    font: 10px/1.5 "Cascadia Code", Consolas, monospace;
+    white-space: pre-wrap;
 }
 
 .battle-output-heading {

@@ -1,0 +1,2315 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.public-home-shell,
+.dashboard-layout {
+  min-height: 100vh;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.public-home-main,
+.dashboard-main {
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(20px, 3vw, 40px);
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.dashboard-body {
+  min-height: calc(100vh - 116px);
+}
+
+.header {
+  position: relative;
+  min-height: 66px;
+  padding: 0 clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.header-brand {
+  gap: 11px;
+  color: var(--ds-text);
+  text-decoration: none;
+}
+
+.header-brand-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+  font-size: 17px;
+}
+
+.header-brand-name {
+  color: var(--ds-text);
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.header-brand-name span {
+  color: var(--ds-muted);
+  font-size: 10px;
+  letter-spacing: 0.9px;
+}
+
+.header-user {
+  gap: 12px;
+}
+
+.header-user-email {
+  color: var(--ds-muted);
+}
+
+.header-logout-btn {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 13px;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.header-logout-btn:hover {
+  border-color: #bdbdbd;
+  background: var(--ds-hover);
+  color: var(--ds-text);
+}
+
+.navbar {
+  position: relative;
+  z-index: 1;
+  overflow-x: auto;
+  padding: 0 clamp(10px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  scrollbar-width: thin;
+}
+
+.navbar-list {
+  width: max-content;
+  min-width: 100%;
+  height: 46px;
+  gap: 3px;
+}
+
+.navbar-link {
+  padding: 0 13px;
+  border-bottom-width: 2px;
+  color: var(--ds-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.navbar-link:hover {
+  color: var(--ds-accent-hover);
+}
+
+.navbar-link--active {
+  border-bottom-color: var(--ds-accent);
+  color: var(--ds-accent);
+  font-weight: 750;
+}
+
+.dashboard-body {
+  display: flex;
+}
+
+.aside {
+  width: 210px;
+  min-width: 210px;
+  padding: 20px 0;
+  border-right: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.aside-user {
+  border-bottom-color: var(--ds-border);
+}
+
+.aside-user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e5e5e5;
+  color: var(--ds-text);
+  font-size: 17px;
+}
+
+.aside-user-email {
+  color: var(--ds-muted);
+}
+
+.aside-link {
+  min-height: 39px;
+  padding: 9px 18px;
+  border-left: 2px solid transparent;
+  color: #525252;
+  font-size: 12px;
+}
+
+.aside-link:hover {
+  background: var(--ds-hover);
+  color: var(--ds-accent-hover);
+}
+
+.aside-link--active {
+  border-left-color: var(--ds-accent);
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+  font-weight: 700;
+}
+
+.aside-icon {
+  min-width: 17px;
+  color: #525252;
+  font-size: 13px;
+  text-align: center;
+}
+
+.dashboard-main {
+  flex: 1;
+}
+
+#root .dashboard-main:has(.practice-page),
+#root .dashboard-main:has(.problem-detail-page) {
+  background: var(--ds-bg);
+}
+
+.dashboard-page {
+  --dash-panel: var(--ds-surface);
+  --dash-border: var(--ds-border);
+  --dash-text: var(--ds-text);
+  --dash-muted: var(--ds-muted);
+  max-width: 1240px;
+  gap: clamp(24px, 3vw, 38px);
+  color: var(--ds-text);
+}
+
+.dashboard-page h2 {
+  color: var(--ds-text);
+  font-size: 20px;
+}
+
+.dashboard-hero {
+  min-height: 248px;
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-subtle);
+}
+
+.dashboard-eyebrow,
+.dashboard-section-kicker {
+  color: var(--ds-muted);
+  font-size: 10px;
+  letter-spacing: 1.2px;
+}
+
+.dashboard-status-dot {
+  background: var(--ds-success);
+  box-shadow: none;
+}
+
+.dashboard-hero h1 {
+  max-width: 680px;
+  margin: 15px 0 10px;
+  color: var(--ds-text);
+  font-size: clamp(30px, 4vw, 43px);
+  letter-spacing: -1.6px;
+}
+
+.dashboard-hero h1 span {
+  color: var(--ds-text);
+}
+
+.dashboard-hero-copy > p {
+  color: #525252;
+  line-height: 1.7;
+}
+
+.dashboard-hero-art {
+  display: none;
+}
+
+.dashboard-primary-btn,
+.dashboard-mode-card-status,
+.social-primary-button,
+.rooms-create-button,
+.room-join-button,
+.matchmaking-primary-button,
+.practice-problem-solve,
+.problem-solve-action,
+.problem-solve-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.dashboard-primary-btn {
+  min-height: 42px;
+  border-radius: var(--ds-radius-md);
+}
+
+.dashboard-primary-btn:hover,
+.social-primary-button:hover:not(:disabled),
+.rooms-create-button:hover:not(:disabled),
+.room-join-button:hover:not(:disabled),
+.matchmaking-primary-button:hover:not(:disabled) {
+  transform: none;
+  border-color: #404040;
+  background: #404040;
+  color: #fff;
+}
+
+.dashboard-text-link {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.dashboard-text-link:hover {
+  background: var(--ds-hover);
+  color: var(--ds-accent-hover);
+}
+
+.dashboard-stats-grid {
+  gap: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+}
+
+.dashboard-stat-card,
+.dashboard-panel {
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.dashboard-stat-card + .dashboard-stat-card {
+  border-left: 1px solid var(--ds-border);
+}
+
+.dashboard-stat-card > span {
+  color: var(--ds-muted);
+}
+
+.dashboard-stat-card strong {
+  color: var(--ds-text);
+  font-size: 25px;
+}
+
+.dashboard-mode-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--ds-border);
+}
+
+.dashboard-mode-card {
+  min-height: 118px;
+  padding: 18px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: 0;
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  text-align: left;
+  text-decoration: none;
+}
+
+.dashboard-mode-card:nth-child(odd) {
+  border-right: 1px solid var(--ds-border);
+}
+
+.dashboard-mode-card:hover:not(:disabled) {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+}
+
+.dashboard-mode-card-icon {
+  background: var(--ds-subtle);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  color: var(--ds-text);
+}
+
+.dashboard-mode-card-copy strong {
+  color: var(--ds-text);
+}
+
+.dashboard-mode-card-copy small,
+.dashboard-mode-card-status {
+  color: var(--ds-muted);
+}
+
+.dashboard-mode-card-status {
+  background: transparent;
+}
+
+.dashboard-activity-panel {
+  padding: 18px 0;
+  border-top: 1px solid var(--ds-border);
+}
+
+.dashboard-muted-text {
+  color: var(--ds-muted);
+}
+
+.practice-page,
+.problems-page,
+.problem-detail-page,
+.social-page,
+.profile-page,
+.custom-rooms-page,
+.matchmaking-page {
+  color: var(--ds-text);
+}
+
+.practice-page,
+.problems-page,
+.problem-detail-page,
+.social-page,
+.custom-rooms-page {
+  max-width: 1180px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.practice-header h1,
+.problems-page-header h1,
+.problem-detail-header h1,
+.social-heading h1,
+.rooms-header h1,
+.lobby-heading h1,
+.matchmaking-card h1,
+.profile-heading h1 {
+  color: var(--ds-text);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.practice-eyebrow,
+.problems-eyebrow,
+.social-eyebrow,
+.rooms-eyebrow,
+.rooms-dialog-eyebrow,
+.matchmaking-eyebrow,
+.profile-eyebrow {
+  color: var(--ds-muted);
+}
+
+.practice-header > div > p:last-child,
+.practice-pattern-description,
+.practice-filter-note,
+.practice-pattern-count,
+.practice-category-count,
+.practice-section-heading > span,
+.problems-page-header p:last-child {
+  color: var(--ds-muted);
+}
+
+.practice-problem-filters,
+.practice-pattern-filters {
+  gap: 12px;
+}
+
+.practice-pattern-search,
+.practice-topic-filter,
+.practice-problem-filters input,
+.practice-problem-filters select,
+.practice-pattern-search input,
+.practice-topic-filter select,
+.problems-filters input,
+.problems-filters select,
+.social-search input,
+.rooms-search,
+.quick-join-form input,
+.room-settings-field select,
+.profile-edit-form input,
+.profile-edit-form textarea {
+  border-color: #d4d4d4;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  box-shadow: none;
+}
+
+.practice-problem-filters label,
+.problems-filters label,
+.social-search label,
+.room-settings-field,
+.profile-edit-form label {
+  color: #525252;
+}
+
+.practice-pattern-search:focus-within,
+.practice-topic-filter:focus-within,
+.practice-problem-filters input:focus,
+.practice-problem-filters select:focus,
+.problems-filters input:focus,
+.problems-filters select:focus,
+.social-search input:focus,
+.quick-join-form input:focus,
+.profile-edit-form input:focus,
+.profile-edit-form textarea:focus {
+  border-color: var(--ds-accent);
+  outline: 2px solid var(--ds-accent-soft);
+  box-shadow: none;
+}
+
+.practice-pattern-card,
+.practice-category-card,
+.practice-problem-row,
+.problem-card,
+.problem-detail-section,
+.problem-example,
+.social-search,
+.player-card,
+.social-list-card,
+.friend-tile,
+.social-empty,
+.lobby-panel,
+.room-card,
+.rooms-quick-join,
+.rooms-browser,
+.team-panel,
+.lobby-info-panel,
+.position-panel,
+.room-settings-panel,
+.matchmaking-card,
+.profile-header,
+.profile-edit-form,
+.profile-bio,
+.profile-stat-card {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.practice-pattern-card,
+.practice-category-card,
+.problem-card,
+.room-card,
+.player-card,
+.social-list-card {
+  color: var(--ds-text);
+}
+
+.practice-pattern-card:hover,
+.practice-category-card:hover,
+.problem-card:hover,
+.room-card:hover {
+  border-color: #bdbdbd;
+  background: var(--ds-subtle);
+  box-shadow: none;
+  transform: none;
+}
+
+.practice-pattern-name,
+.practice-category-name,
+.practice-section-heading h2,
+.practice-problem-title,
+.problem-card h3,
+.problem-section-heading,
+.problem-markdown h1,
+.problem-markdown h2,
+.problem-markdown h3,
+.problem-markdown h4,
+.social-heading h1,
+.player-card-info h2,
+.social-empty h2,
+.social-list-info a,
+.friend-tile strong,
+.profile-stats h2,
+.profile-bio h2,
+.profile-stat-card strong {
+  color: var(--ds-text);
+}
+
+.practice-problem-row {
+  border: 0;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.practice-problem-title {
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.practice-problem-title:hover,
+.problem-back-link:hover,
+.social-list-info a:hover {
+  color: var(--ds-accent);
+}
+
+.practice-small-tag,
+.practice-small-tag--pattern,
+.problem-topic-tag,
+.problem-pattern-tag,
+.problem-category-chip,
+.problem-workspace-tag {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-subtle);
+  color: #525252;
+}
+
+.practice-difficulty--easy,
+.problem-difficulty--easy {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+.practice-difficulty--medium,
+.problem-difficulty--medium {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-muted);
+}
+
+.practice-difficulty--hard,
+.problem-difficulty--hard {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.practice-problem-solve,
+.problem-solve-action,
+.problem-solve-button {
+  min-height: 34px;
+  border: 1px solid var(--ds-text);
+  border-radius: var(--ds-radius-md);
+  box-shadow: none;
+  color: #fff;
+}
+
+.practice-solve-action:hover,
+.problem-solve-action:hover,
+.problem-solve-button:hover {
+  border-color: #404040;
+  background: #404040;
+  box-shadow: none;
+}
+
+.practice-pagination button,
+.problem-pagination button,
+.problems-message button,
+.practice-state button,
+.social-secondary-button,
+.rooms-secondary-button,
+.rooms-refresh-button,
+.matchmaking-secondary-button,
+.profile-edit-button,
+.profile-form-actions button,
+.battle-result-return,
+.battle-workspace-link {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.practice-pagination button:hover:not(:disabled),
+.problem-pagination button:hover:not(:disabled),
+.social-secondary-button:hover:not(:disabled),
+.rooms-secondary-button:hover:not(:disabled),
+.rooms-refresh-button:hover,
+.matchmaking-secondary-button:hover:not(:disabled),
+.profile-edit-button:hover,
+.profile-form-actions button:hover:not(:disabled) {
+  border-color: #bdbdbd;
+  background: var(--ds-hover);
+  color: var(--ds-text);
+  transform: none;
+}
+
+.practice-state,
+.practice-inline-empty,
+.problems-message,
+.social-loading,
+.rooms-state-card,
+.room-settings-state {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: #525252;
+}
+
+.practice-state h2,
+.problems-message h3 {
+  color: var(--ds-text);
+}
+
+.practice-state-error,
+.problems-error,
+.social-message--error,
+.profile-error,
+.rooms-error,
+.matchmaking-error,
+.battle-exit-error,
+.battle-execution-error {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-danger);
+}
+
+.problem-detail-page {
+  color: var(--ds-text);
+}
+
+.problem-detail-topbar,
+.problem-detail-header {
+  border-color: var(--ds-border);
+}
+
+.problem-detail-section {
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.problem-markdown,
+.problem-format-text {
+  color: #404040;
+}
+
+.problem-markdown p code,
+.problem-markdown li code {
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.problem-markdown pre,
+.problem-example pre,
+.problem-workspace .problem-markdown pre,
+.workspace-example pre,
+.battle-test-case pre {
+  border-color: #d4d4d4;
+  border-radius: var(--ds-radius-sm);
+  background: #f5f5f5;
+  color: #262626;
+}
+
+.problem-example {
+  background: var(--ds-subtle);
+}
+
+.problem-detail-outline {
+  border-left-color: var(--ds-border);
+  color: var(--ds-muted);
+}
+
+.problem-detail-outline a {
+  color: #525252;
+}
+
+.social-heading {
+  align-items: center;
+}
+
+.social-heading p,
+.social-empty p,
+.social-loading,
+.player-id {
+  color: var(--ds-muted);
+}
+
+.social-search {
+  max-width: 800px;
+  padding: 18px;
+}
+
+.social-primary-button,
+.social-secondary-button,
+.rooms-create-button,
+.room-join-button,
+.rooms-secondary-button,
+.rooms-refresh-button,
+.matchmaking-primary-button,
+.matchmaking-secondary-button {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: var(--ds-radius-md);
+  font-size: 12px;
+  font-weight: 650;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.social-secondary-button,
+.rooms-secondary-button,
+.rooms-refresh-button,
+.matchmaking-secondary-button {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.player-avatar,
+.profile-avatar {
+  border: 1px solid var(--ds-border);
+  border-radius: 50%;
+  background: #e5e5e5;
+  color: var(--ds-text);
+  box-shadow: none;
+}
+
+.relationship-pill,
+.friend-tile-link {
+  border-color: var(--ds-border);
+  color: #525252;
+}
+
+.social-message,
+.social-message--success {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+.social-empty {
+  min-height: 220px;
+}
+
+.social-empty-mark {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.friends-grid {
+  gap: 12px;
+}
+
+.friend-tile {
+  padding: 18px;
+}
+
+.profile-page {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.profile-header {
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ds-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.profile-header::before {
+  display: none;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+}
+
+.profile-avatar span {
+  color: var(--ds-text);
+}
+
+.profile-heading h1 {
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.profile-user-id,
+.profile-stat-card p {
+  color: var(--ds-muted);
+}
+
+.profile-edit-form {
+  padding: 20px;
+}
+
+.profile-edit-form label {
+  color: #525252;
+}
+
+.profile-edit-form input,
+.profile-edit-form textarea {
+  padding: 11px 12px;
+}
+
+.profile-edit-form button[type="submit"] {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1px solid var(--ds-text);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.profile-stats-grid {
+  gap: 0;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+}
+
+.profile-stat-card {
+  padding: 18px;
+  border: 0;
+  border-radius: 0;
+}
+
+.profile-stat-card + .profile-stat-card {
+  border-left: 1px solid var(--ds-border);
+}
+
+.profile-stat-card strong {
+  font-size: 25px;
+}
+
+.rooms-header h1,
+.lobby-heading h1,
+.rooms-toolbar h2,
+.quick-join-copy h2,
+.team-panel-header h2,
+.room-settings-header h2,
+.rooms-dialog h2 {
+  color: var(--ds-text);
+}
+
+.rooms-header p,
+.lobby-heading p,
+.rooms-toolbar h2 > span,
+.quick-join-copy p,
+.lobby-host-note,
+.rooms-count,
+.rooms-capability-note,
+.lobby-refresh-note,
+.room-settings-header p,
+.room-settings-state {
+  color: var(--ds-muted);
+}
+
+.rooms-quick-join,
+.rooms-browser,
+.team-panel,
+.lobby-info-panel,
+.position-panel,
+.room-settings-panel {
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+.rooms-header {
+  margin-bottom: 22px;
+}
+
+.rooms-create-button,
+.room-join-button,
+.matchmaking-primary-button,
+.dashboard-primary-btn,
+.practice-problem-solve,
+.problem-solve-action,
+.problem-solve-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.room-card {
+  background: var(--ds-surface);
+}
+
+.room-card h2,
+.room-card-title h2,
+.room-card-host strong,
+.room-id strong {
+  color: var(--ds-text);
+}
+
+.room-card-host,
+.room-id,
+.room-status,
+.player-slot-empty {
+  color: var(--ds-muted);
+}
+
+.room-status--waiting .room-status-dot,
+.connection-indicator--connected > span {
+  background: var(--ds-accent);
+  box-shadow: none;
+}
+
+.room-status--countdown .room-status-dot,
+.connection-indicator--connecting > span,
+.connection-indicator--reconnecting > span {
+  background: var(--ds-muted);
+  box-shadow: none;
+}
+
+.room-status--closed .room-status-dot {
+  background: #a3a3a3;
+}
+
+.rooms-eyebrow,
+.rooms-dialog-eyebrow {
+  color: var(--ds-muted);
+}
+
+.room-code-card {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+}
+
+.room-code-card > span,
+.room-code-card strong {
+  color: var(--ds-text);
+}
+
+.room-code-card button,
+.player-kick-button,
+.rooms-leave-button,
+.rooms-cancel-button {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.team-panel--a {
+  --team-color: var(--ds-accent);
+  --team-border: #d4d4d4;
+  background: #fafafa;
+}
+
+.team-panel--b {
+  --team-color: #737373;
+  --team-border: #e5e5e5;
+  background: #f5f5f5;
+}
+
+.team-panel-header,
+.player-slot,
+.room-settings-header {
+  border-color: var(--ds-border);
+}
+
+.team-panel-header h2,
+.team-count {
+  color: var(--ds-text);
+}
+
+.team-count,
+.player-slot,
+.player-slot--open {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-subtle);
+}
+
+.player-slot--occupied {
+  background: var(--ds-surface);
+}
+
+.player-slot--self {
+  border-color: #a3a3a3;
+  background: #f5f5f5;
+}
+
+.player-slot-number,
+.player-slot-name,
+.host-badge,
+.player-you {
+  color: #404040;
+}
+
+.room-settings-field label,
+.room-settings-field,
+.room-settings-topic {
+  color: #525252;
+}
+
+.room-settings-topic-list {
+  gap: 8px;
+}
+
+.room-settings-topic input:checked + span {
+  border-color: #a3a3a3;
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.room-settings-topic:has(input:checked) {
+  border-color: #a3a3a3;
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.rooms-dialog-backdrop,
+.battle-exit-dialog-backdrop {
+  background: rgb(23 23 23 / 35%);
+}
+
+.rooms-dialog,
+.battle-exit-dialog {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  box-shadow: 0 12px 36px rgb(23 23 23 / 12%);
+  color: var(--ds-text);
+}
+
+.rooms-dialog-description,
+.battle-exit-dialog p {
+  color: var(--ds-muted);
+}
+
+.rooms-danger-button,
+.battle-exit-dialog .battle-exit-confirm {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-danger);
+}
+
+.matchmaking-page {
+  max-width: 820px;
+}
+
+.matchmaking-card {
+  padding: clamp(22px, 4vw, 36px);
+  background: var(--ds-surface);
+}
+
+.matchmaking-intro,
+.matchmaking-player div span,
+.matchmaking-status p,
+.matchmaking-test-note {
+  color: var(--ds-muted);
+}
+
+.matchmaking-player {
+  border-color: var(--ds-border);
+}
+
+.matchmaking-player-icon {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.matchmaking-status {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+}
+
+.matchmaking-status-dot {
+  background: #a3a3a3;
+}
+
+.matchmaking-status--queued .matchmaking-status-dot {
+  background: var(--ds-muted);
+  box-shadow: none;
+}
+
+.matchmaking-status--matched .matchmaking-status-dot {
+  background: var(--ds-accent);
+  box-shadow: none;
+}
+
+.matchmaking-battle {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+}
+
+.matchmaking-battle span,
+.matchmaking-battle strong {
+  color: var(--ds-accent);
+}
+
+.battle-workspace {
+  gap: 12px;
+  padding: 14px clamp(12px, 2vw, 28px) 18px;
+  background: #fff;
+  color: var(--ds-text);
+}
+
+.battle-workspace-header {
+  min-height: 50px;
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.battle-workspace-back,
+.battle-workspace-link {
+  color: #525252;
+}
+
+.battle-workspace-back:hover,
+.battle-workspace-link:hover {
+  color: var(--ds-text);
+}
+
+.battle-workspace-eyebrow {
+  color: var(--ds-muted);
+}
+
+.battle-workspace-header h1 {
+  color: var(--ds-text);
+  font-size: 20px;
+}
+
+.battle-workspace-session {
+  color: var(--ds-muted);
+}
+
+.battle-live-indicator {
+  color: var(--ds-success);
+}
+
+.battle-live-indicator > span {
+  background: var(--ds-success);
+  box-shadow: none;
+}
+
+.battle-exit-button {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-danger);
+}
+
+.battle-session-strip {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-border);
+}
+
+.battle-session-stat {
+  background: var(--ds-surface);
+}
+
+.battle-session-stat > span,
+.battle-session-stat > strong,
+.battle-opponents > strong,
+.battle-preview-note {
+  color: var(--ds-muted);
+}
+
+.battle-workspace-grid {
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+  gap: 12px;
+}
+
+.battle-problem-panel,
+.battle-coding-panel {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+
+.battle-problem-panel {
+  padding: 16px;
+}
+
+.battle-panel-heading {
+  border-color: var(--ds-border);
+}
+
+.battle-panel-heading h2,
+.battle-output-heading h2,
+.battle-problem-section h3 {
+  color: var(--ds-text);
+}
+
+.battle-problem-section {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-subtle);
+}
+
+.battle-problem-section p,
+.battle-problem-section ul,
+.battle-problem-empty p,
+.battle-output-panel > p {
+  color: #525252;
+}
+
+.battle-data-badge,
+.battle-output-heading > span {
+  border-color: var(--ds-border);
+  color: #525252;
+}
+
+.battle-team-card {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+
+.battle-team-card--a {
+  --team-accent: var(--ds-accent);
+  --team-tint: #f5f5f5;
+  --team-edge: #d4d4d4;
+}
+
+.battle-team-card--b {
+  --team-accent: var(--ds-muted);
+  --team-tint: #f5f5f5;
+  --team-edge: #d4d4d4;
+}
+
+.battle-team-heading h2,
+.battle-team-progress,
+.battle-team-kicker {
+  color: var(--ds-text);
+}
+
+.battle-team-problem {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.battle-team-problem--selected {
+  border-color: var(--ds-accent);
+  background: var(--ds-subtle);
+  box-shadow: inset 0 0 0 1px var(--ds-accent-soft);
+}
+
+.battle-team-problem-number,
+.battle-team-problem-status {
+  color: var(--ds-muted);
+}
+
+.battle-team-problem-status.is-solved {
+  color: var(--ds-success);
+}
+
+.battle-editor-toolbar,
+.battle-editor-actions,
+.battle-output-panel {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+}
+
+.battle-editor-toolbar label,
+.battle-draft-label,
+.battle-editor-problem-context {
+  color: var(--ds-muted);
+}
+
+.battle-editor-toolbar select {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.battle-editor-actions button,
+.battle-exit-dialog button {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.battle-editor-actions button:hover:not(:disabled) {
+  border-color: #bdbdbd;
+  background: var(--ds-hover);
+}
+
+.battle-editor-actions .battle-submit-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.battle-output-heading {
+  color: var(--ds-text);
+}
+
+.battle-execution-summary,
+.battle-test-case {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-subtle);
+  color: #525252;
+}
+
+.battle-execution-summary strong {
+  color: var(--ds-text);
+}
+
+.battle-test-case.is-passed > header span {
+  color: var(--ds-success);
+}
+
+.battle-test-case.is-failed > header span {
+  color: var(--ds-danger);
+}
+
+.battle-result-teams {
+  gap: 12px;
+}
+
+.battle-mvp-card {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  animation: none;
+}
+
+.battle-mvp-card--winner {
+  border-color: #a3a3a3;
+  box-shadow: none;
+}
+
+.battle-mvp-card--a {
+  --mvp-accent: var(--ds-accent);
+}
+
+.battle-mvp-card--b {
+  --mvp-accent: var(--ds-muted);
+}
+
+.battle-mvp-team-row,
+.battle-mvp-label,
+.battle-mvp-player h3,
+.battle-mvp-player p,
+.battle-mvp-crown {
+  color: var(--ds-text);
+}
+
+.battle-mvp-avatar {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.battle-team-victory-badge {
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+.battle-team-defeat-badge {
+  background: var(--ds-subtle);
+  color: var(--ds-muted);
+}
+
+.battle-result-page {
+  gap: 16px;
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.battle-result-hero {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+  animation: none;
+}
+
+.battle-result-hero h2,
+.battle-result-hero p,
+.battle-result-score,
+.battle-result-score-labels,
+.battle-result-eyebrow,
+.battle-result-room,
+.battle-result-summary h2,
+.battle-result-summary dt,
+.battle-result-summary dd {
+  color: var(--ds-text);
+}
+
+.battle-result-confetti {
+  display: none;
+}
+
+.battle-result-summary {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+}
+
+.problem-workspace {
+  --workspace-blue: #171717;
+  --workspace-border: var(--ds-border);
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.problem-workspace-header,
+.problem-workspace-description,
+.problem-workspace-editor-panel,
+.problem-editor-toolbar,
+.problem-editor-test-panel {
+  border-color: var(--ds-border);
+  border-radius: 0;
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+.problem-workspace-brand,
+.problem-workspace-back,
+.problem-description-heading h1,
+.problem-workspace-section > h2 {
+  color: var(--ds-text);
+}
+
+.problem-workspace-brand-mark {
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-text);
+  box-shadow: none;
+}
+
+.problem-workspace-grid {
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.problem-workspace-description,
+.problem-workspace-editor-panel {
+  border-radius: var(--ds-radius-md);
+}
+
+.problem-workspace-scroll {
+  padding: 20px;
+}
+
+.problem-workspace .problem-markdown {
+  color: #404040;
+}
+
+.problem-workspace .problem-markdown h1,
+.problem-workspace .problem-markdown h2,
+.problem-workspace .problem-markdown h3,
+.problem-workspace .problem-markdown h4 {
+  color: var(--ds-text);
+}
+
+.problem-workspace .problem-markdown p code,
+.problem-workspace .problem-markdown li code {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.problem-editor {
+  background: var(--ds-surface);
+}
+
+.problem-editor-loading {
+  color: var(--ds-muted);
+}
+
+.problem-editor-toolbar .problem-run-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.problem-editor-toolbar .problem-run-button:hover:not(:disabled) {
+  border-color: #404040;
+  background: #404040;
+  color: #fff;
+}
+
+.problem-editor-toolbar .problem-submit-button {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+.problem-test-tabs button.is-active {
+  border-bottom-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+
+.problem-results-verdict {
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+.problem-workspace-output {
+  background: var(--ds-surface);
+  color: #404040;
+}
+
+.workspace-example {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-subtle);
+}
+
+.problem-editor-toolbar select,
+.problem-editor-toolbar button,
+.problem-editor-test-panel button {
+  border-color: var(--ds-border);
+  border-radius: var(--ds-radius-sm);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.login-container,
+.register-container,
+.forgot-container,
+.reset-container,
+.otp-container {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--ds-subtle);
+}
+
+.login-card,
+.register-card,
+.forgot-card,
+.reset-card,
+.otp-card {
+  max-width: 420px;
+  padding: clamp(24px, 5vw, 38px);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+.login-title,
+.register-title,
+.forgot-title,
+.reset-title,
+.otp-title {
+  color: var(--ds-text);
+  font-weight: 750;
+}
+
+.login-subtitle,
+.register-subtitle,
+.forgot-subtitle,
+.reset-subtitle,
+.otp-subtitle,
+.login-footer-text,
+.register-footer {
+  color: var(--ds-muted);
+  line-height: 1.65;
+}
+
+.login-input,
+.register-input,
+.forgot-input,
+.reset-input,
+.otp-input {
+  min-height: 42px;
+  border-color: #d4d4d4;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.login-input:focus,
+.register-input:focus,
+.forgot-input:focus,
+.reset-input:focus,
+.otp-input:focus {
+  border-color: var(--ds-accent);
+  box-shadow: 0 0 0 2px var(--ds-accent-soft);
+}
+
+.login-submit-btn,
+.register-submit-btn,
+.forgot-submit-btn,
+.reset-submit-btn,
+.otp-submit-btn {
+  min-height: 42px;
+  border: 1px solid var(--ds-text);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+.login-submit-btn:hover:not(:disabled),
+.register-submit-btn:hover:not(:disabled),
+.forgot-submit-btn:hover:not(:disabled),
+.reset-submit-btn:hover:not(:disabled),
+.otp-submit-btn:hover:not(:disabled) {
+  background: #404040;
+}
+
+.login-social-google {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.login-social-google:hover {
+  opacity: 1;
+  background: var(--ds-hover);
+}
+
+.login-social-icon {
+  color: var(--ds-text);
+}
+
+.login-error-alert,
+.register-error,
+.forgot-alert--error,
+.reset-alert--error,
+.otp-alert--error {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-subtle);
+  color: var(--ds-danger);
+}
+
+.forgot-icon,
+.reset-icon,
+.otp-icon {
+  filter: grayscale(1);
+}
+
+.login-link-text,
+.login-forgot-link,
+.register-link,
+.forgot-back-link,
+.reset-link,
+.otp-back-link,
+.otp-resend-btn {
+  color: #404040;
+}
+
+@media (max-width: 900px) {
+  .aside {
+    width: 178px;
+    min-width: 178px;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-stat-card:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .dashboard-stat-card:nth-child(4) {
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .profile-stat-card:nth-child(4) {
+    border-left: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    min-height: 58px;
+  }
+
+  .dashboard-body {
+    min-height: 0;
+    flex-direction: column;
+  }
+
+  .aside {
+    display: none;
+  }
+
+  .navbar {
+    padding: 0 8px;
+  }
+
+  .navbar-list {
+    height: 43px;
+  }
+
+  .navbar-link {
+    padding: 0 11px;
+    font-size: 11px;
+  }
+
+  .public-home-main,
+  .dashboard-main {
+    padding: 18px 14px 26px;
+  }
+
+  .dashboard-hero {
+    min-height: 0;
+    padding: 25px 20px;
+  }
+
+  .dashboard-hero h1 {
+    font-size: clamp(28px, 8vw, 36px);
+  }
+
+  .dashboard-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-mode-card:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .practice-problem-row {
+    align-items: flex-start;
+  }
+
+  .practice-problem-meta,
+  .practice-problem-actions {
+    flex-wrap: wrap;
+  }
+
+  .rooms-quick-join,
+  .rooms-toolbar,
+  .lobby-header,
+  .room-card {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .quick-join-form {
+    width: 100%;
+  }
+
+  .rooms-toolbar-actions {
+    width: 100%;
+  }
+
+  .rooms-toolbar .rooms-search {
+    width: auto;
+    flex: 1;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-workspace-grid,
+  .problem-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .battle-workspace-grid {
+    flex: initial;
+  }
+
+  .battle-problem-panel {
+    max-height: 40vh;
+    overflow: auto;
+  }
+
+  .battle-coding-panel {
+    min-height: 65vh;
+  }
+
+  .problem-workspace {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  .problem-workspace-header {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .problem-workspace-grid {
+    min-height: 0;
+    flex: initial;
+  }
+
+  .problem-workspace-description {
+    max-height: 42vh;
+  }
+
+  .problem-workspace-editor-panel {
+    min-height: 66vh;
+  }
+
+  .profile-header {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-user-email {
+    display: none;
+  }
+
+  .header-brand-name {
+    font-size: 13px;
+  }
+
+  .header-brand-name span {
+    display: none;
+  }
+
+  .dashboard-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-stats-grid,
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-stat-card:nth-child(odd),
+  .profile-stat-card:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .dashboard-stat-card:nth-child(even),
+  .profile-stat-card:nth-child(even) {
+    border-left: 1px solid var(--ds-border);
+  }
+
+  .dashboard-stat-card:nth-child(n + 3),
+  .profile-stat-card:nth-child(n + 3) {
+    border-top: 1px solid var(--ds-border);
+  }
+
+  .social-search-row,
+  .player-card,
+  .social-list-card,
+  .social-list-actions,
+  .player-card-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .friends-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stat-card {
+    padding: 14px;
+  }
+
+  .battle-workspace-session {
+    flex-wrap: wrap;
+  }
+
+  .battle-session-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .battle-opponents {
+    grid-column: 1 / -1;
+  }
+
+  .battle-team-board {
+    grid-template-columns: 1fr;
+  }
+
+  .battle-problem-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .login-container,
+  .register-container,
+  .forgot-container,
+  .reset-container,
+  .otp-container {
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Specificity keeps these theme rules active after lazy workspace styles load. */
+#root .battle-workspace {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-workspace-header,
+#root .battle-workspace .battle-panel-heading,
+#root .battle-workspace .battle-editor-toolbar,
+#root .battle-workspace .battle-editor-actions,
+#root .battle-workspace .battle-output-panel {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+}
+
+#root .battle-workspace .battle-workspace-back,
+#root .battle-workspace .battle-workspace-link,
+#root .battle-workspace .battle-workspace-session,
+#root .battle-workspace .battle-workspace-eyebrow,
+#root .battle-workspace .battle-session-stat > span,
+#root .battle-workspace .battle-session-stat > strong,
+#root .battle-workspace .battle-opponents > strong,
+#root .battle-workspace .battle-preview-note,
+#root .battle-workspace .battle-draft-label,
+#root .battle-workspace .battle-editor-problem-context {
+  color: var(--ds-muted);
+}
+
+#root .battle-workspace .battle-workspace-header h1,
+#root .battle-workspace .battle-panel-heading h2,
+#root .battle-workspace .battle-output-heading h2,
+#root .battle-workspace .battle-problem-section h3 {
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-live-indicator {
+  color: var(--ds-success);
+}
+
+#root .battle-workspace .battle-live-indicator > span {
+  background: var(--ds-success);
+  box-shadow: none;
+}
+
+#root .battle-workspace .battle-exit-button,
+#root .battle-workspace .battle-exit-dialog .battle-exit-confirm {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-danger);
+}
+
+#root .battle-workspace .battle-session-strip {
+  border-color: var(--ds-border);
+  background: var(--ds-border);
+}
+
+#root .battle-workspace .battle-session-stat,
+#root .battle-workspace .battle-problem-panel,
+#root .battle-workspace .battle-coding-panel,
+#root .battle-workspace .battle-team-card {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+}
+
+#root .battle-workspace .battle-team-card--a {
+  --team-accent: var(--ds-accent);
+  --team-tint: #f5f5f5;
+  --team-edge: #d4d4d4;
+}
+
+#root .battle-workspace .battle-team-card--b {
+  --team-accent: var(--ds-muted);
+  --team-tint: #f5f5f5;
+  --team-edge: #d4d4d4;
+}
+
+#root .battle-workspace .battle-team-heading h2,
+#root .battle-workspace .battle-team-progress,
+#root .battle-workspace .battle-team-kicker {
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-team-problem {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-team-problem--selected {
+  border-color: var(--ds-accent);
+  background: var(--ds-subtle);
+}
+
+#root .battle-workspace .battle-team-problem-number,
+#root .battle-workspace .battle-team-problem-status {
+  color: var(--ds-muted);
+}
+
+#root .battle-workspace .battle-team-problem-status.is-solved {
+  color: var(--ds-success);
+}
+
+#root .battle-workspace .battle-problem-section,
+#root .battle-workspace .battle-execution-summary,
+#root .battle-workspace .battle-test-case {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+}
+
+#root .battle-workspace .battle-problem-section p,
+#root .battle-workspace .battle-problem-section ul,
+#root .battle-workspace .battle-problem-empty p,
+#root .battle-workspace .battle-output-panel > p,
+#root .battle-workspace .battle-editor-toolbar label,
+#root .battle-workspace .battle-execution-summary {
+  color: #525252;
+}
+
+#root .battle-workspace .battle-data-badge,
+#root .battle-workspace .battle-output-heading > span,
+#root .battle-workspace .battle-editor-toolbar select,
+#root .battle-workspace .battle-editor-actions button,
+#root .battle-workspace .battle-exit-dialog button {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-editor-actions .battle-submit-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+#root .battle-workspace .battle-editor-actions button:hover:not(:disabled) {
+  border-color: #bdbdbd;
+  background: var(--ds-hover);
+  color: var(--ds-text);
+}
+
+#root .battle-workspace .battle-editor-actions .battle-submit-button:hover:not(:disabled) {
+  border-color: #404040;
+  background: #404040;
+  color: #fff;
+}
+
+#root .battle-workspace .battle-execution-summary strong,
+#root .battle-workspace .battle-execution-notice,
+#root .battle-workspace .battle-problem-example code {
+  color: #525252;
+}
+
+#root .battle-workspace .battle-test-case.is-passed > header span {
+  color: var(--ds-success);
+}
+
+#root .battle-workspace .battle-test-case.is-failed > header span {
+  color: var(--ds-danger);
+}
+
+#root .battle-result-page {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+#root .battle-result-hero {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+  animation: none;
+}
+
+#root .battle-result-hero h2,
+#root .battle-result-hero > p,
+#root .battle-result-hero > p strong,
+#root .battle-result-score,
+#root .battle-result-score-labels,
+#root .battle-result-eyebrow,
+#root .battle-result-summary h2,
+#root .battle-result-summary dt,
+#root .battle-result-summary dd,
+#root .battle-mvp-team-row,
+#root .battle-mvp-label,
+#root .battle-mvp-player h3,
+#root .battle-mvp-player p,
+#root .battle-mvp-crown {
+  color: var(--ds-text);
+}
+
+#root .battle-result-confetti {
+  display: none;
+}
+
+#root .battle-result-summary,
+#root .battle-mvp-card {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  box-shadow: none;
+  animation: none;
+}
+
+#root .battle-mvp-card--a {
+  --mvp-accent: var(--ds-accent);
+}
+
+#root .battle-mvp-card--b {
+  --mvp-accent: var(--ds-muted);
+}
+
+#root .battle-mvp-avatar {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+#root .battle-team-victory-badge {
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+#root .battle-team-defeat-badge {
+  background: var(--ds-subtle);
+  color: var(--ds-muted);
+}
+
+#root .problem-workspace {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+#root .problem-workspace-header,
+#root .problem-workspace-description,
+#root .problem-workspace-editor-panel,
+#root .problem-editor-toolbar,
+#root .problem-workspace-output {
+  border-color: var(--ds-border);
+  background: var(--ds-surface);
+  box-shadow: none;
+}
+
+#root .problem-workspace-brand,
+#root .problem-workspace-back,
+#root .problem-description-heading h1,
+#root .problem-workspace-section > h2,
+#root .problem-workspace .problem-markdown h1,
+#root .problem-workspace .problem-markdown h2,
+#root .problem-workspace .problem-markdown h3,
+#root .problem-workspace .problem-markdown h4 {
+  color: var(--ds-text);
+}
+
+#root .problem-workspace-brand-mark {
+  background: var(--ds-text);
+  box-shadow: none;
+}
+
+#root .problem-workspace-grid {
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+}
+
+#root .problem-editor {
+  background: var(--ds-surface);
+}
+
+#root .problem-workspace .problem-markdown,
+#root .problem-workspace-output {
+  color: #404040;
+}
+
+#root .problem-workspace .problem-markdown pre,
+#root .problem-workspace .problem-markdown p code,
+#root .problem-workspace .problem-markdown li code {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+#root .problem-workspace .problem-markdown pre code {
+  background: transparent;
+}
+
+#root .problem-editor-toolbar .problem-run-button {
+  border-color: var(--ds-text);
+  background: var(--ds-text);
+  color: #fff;
+}
+
+#root .problem-editor-toolbar .problem-submit-button {
+  border-color: var(--ds-border);
+  background: var(--ds-subtle);
+  color: var(--ds-text);
+}
+
+#root .problem-test-tabs button.is-active {
+  border-bottom-color: var(--ds-accent);
+  color: var(--ds-accent);
+}
+
+#root .problem-results-verdict {
+  background: var(--ds-subtle);
+  color: var(--ds-accent);
+}
+
+@media (max-width: 900px) {
+  #root .battle-workspace .battle-workspace-grid,
+  #root .problem-workspace .problem-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  #root .problem-workspace {
+    height: auto;
+    min-height: 100dvh;
+    overflow: auto;
+  }
+
+  #root .problem-workspace-description {
+    max-height: 42vh;
+  }
+
+  #root .problem-workspace-editor-panel {
+    min-height: 66vh;
+  }
+}

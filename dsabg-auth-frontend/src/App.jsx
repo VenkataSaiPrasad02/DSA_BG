@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 
 import Login from './pages/Login';
 import Register from './pages/Register';
@@ -8,6 +8,7 @@ import VerifyOtp from './pages/VerifyOtp';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
+import HomePage from './pages/HomePage';
 import OAuth2RedirectHandler from './pages/OAuth2RedirectHandler';
 import Profile from './pages/Profile';
 import Friends from './pages/Friends';
@@ -15,6 +16,7 @@ import FriendRequests from './pages/FriendRequests';
 import FriendsList from './pages/FriendsList';
 import BattleLobby from './pages/BattleLobby';
 import CustomRooms from './pages/CustomRooms';
+import Matchmaking from './pages/Matchmaking';
 import Practice from './pages/Practice';
 import PracticeCategory from './pages/PracticeCategory';
 import PracticeProblems from './pages/PracticeProblems';
@@ -23,12 +25,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import DashboardLayout from './components/layout/DashboardLayout';
 
 const BattleWorkspace = lazy(() => import('./pages/BattleWorkspace'));
+const MatchmakingBattleWorkspace = lazy(() => import('./pages/MatchmakingBattleWorkspace'));
 const ProblemCodingWorkspace = lazy(() => import('./pages/ProblemCodingWorkspace'));
-
-const AppEntryRedirect = () => {
-    const { user } = useAuth();
-    return <Navigate to={user ? '/dashboard' : '/login'} replace />;
-};
 
 const LegacyPracticeCategoryRedirect = () => {
     const { category } = useParams();
@@ -45,7 +43,7 @@ function App() {
         <AuthProvider>
             <Router>
                 <Routes>
-                    <Route path="/" element={<AppEntryRedirect />} />
+                    <Route path="/" element={<HomePage />} />
 
                     {/* ── Public routes ──────────────────────────────────── */}
                     <Route path="/login" element={<Login />} />
@@ -71,6 +69,7 @@ function App() {
                         <Route path="/friends/list" element={<FriendsList />} />
                         <Route path="/battles" element={<BattleLobby />} />
                         <Route path="/custom-rooms" element={<CustomRooms />} />
+                        <Route path="/matchmaking" element={<Matchmaking />} />
                         <Route path="/practice" element={<Practice />} />
                         <Route path="/practice/categories/:category" element={<PracticeCategory />} />
                         <Route path="/practice/categories/:category/problems" element={<PracticeProblems />} />
@@ -107,6 +106,17 @@ function App() {
                             <ProtectedRoute>
                                 <Suspense fallback={<div role="status">Loading battle workspace…</div>}>
                                     <BattleWorkspace />
+                                </Suspense>
+                            </ProtectedRoute>
+                        }
+                    />
+
+                    <Route
+                        path="/matchmaking/battle/:battleId"
+                        element={
+                            <ProtectedRoute>
+                                <Suspense fallback={<div role="status">Loading battle workspace…</div>}>
+                                    <MatchmakingBattleWorkspace />
                                 </Suspense>
                             </ProtectedRoute>
                         }

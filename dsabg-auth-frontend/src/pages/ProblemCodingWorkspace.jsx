@@ -1,9 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Editor, { loader } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import ProblemMarkdown from '../components/problems/ProblemMarkdown';
 import { getProblemBySlug, getProblemErrorMessage } from '../services/problemService';
+import {
+    getJudgeErrorMessage,
+    getProblemLanguageConfig,
+    runCode,
+    submitCode
+} from '../services/judgeService';
 import '../styles/ProblemCodingWorkspace.css';
 
 loader.config({ monaco });
@@ -14,26 +20,33 @@ const MAX_TEST_PANEL_HEIGHT = 420;
 
 const getDraft = (slug, language) =>
     localStorage.getItem(`dsabg:problem-draft:${slug}:${language}`) || '';
+const hasDraft = (slug, language) =>
+    localStorage.getItem(`dsabg:problem-draft:${slug}:${language}`) !== null;
 
-const ProblemCodingWorkspace = () => {
+const ProblemCodingWorkspaceContent = () => {
     const { slug } = useParams();
     const location = useLocation();
     const [retry, setRetry] = useState(0);
     const requestKey = JSON.stringify({ slug, retry });
     const [response, setResponse] = useState({ key: '', problem: null, error: '' });
+    const [languageConfig, setLanguageConfig] = useState({ key: '', config: null, error: '' });
+    const [configRetry, setConfigRetry] = useState(0);
     const [language, setLanguage] = useState('java');
     const [codeState, setCodeState] = useState(() => ({
         slug,
         language: 'java',
         value: getDraft(slug, 'java')
     }));
-    const code = codeState.slug === slug && codeState.language === language
-        ? codeState.value
-        : getDraft(slug, language);
     const [activeTestTab, setActiveTestTab] = useState('results');
     const [customInput, setCustomInput] = useState('');
     const [testPanelHeight, setTestPanelHeight] = useState(220);
     const [testPanelCollapsed, setTestPanelCollapsed] = useState(false);
+    const [execution, setExecution] = useState({
+        status: 'idle',
+        response: null,
+        error: ''
+    });
+    const executionInFlight = useRef(false);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -58,6 +71,19 @@ const ProblemCodingWorkspace = () => {
     const loading = response.key !== requestKey;
     const problem = loading ? null : response.problem;
     const error = loading ? '' : response.error;
+    const languageLabel = LANGUAGES.find((item) => item.id === language)?.label || language;
+    const configRequestKey = problem
+        ? JSON.stringify({ problemId: problem.problemId, language: languageLabel, retry: configRetry })
+        : '';
+    const configLoading = Boolean(configRequestKey) && languageConfig.key !== configRequestKey;
+    const config = configLoading ? null : languageConfig.config;
+    const configError = configLoading ? '' : languageConfig.error;
+    const executionBusy = execution.status === 'run' || execution.status === 'submit';
+    const code = codeState.slug === slug && codeState.language === language
+        ? codeState.value
+        : hasDraft(slug, language)
+            ? getDraft(slug, language)
+            : config?.starterCode || '';
     const problemUnavailable = !loading && !error && problem?.status !== 'PUBLISHED';
     const examples = problem?.examples || [];
     const previousPath = location.state?.from?.pathname;
@@ -70,6 +96,30 @@ const ProblemCodingWorkspace = () => {
             : problem?.categories?.[0]
                 ? `/practice/categories/${encodeURIComponent(problem.categories[0])}`
                 : '/practice';
+
+    useEffect(() => {
+        if (!problem?.problemId) return undefined;
+
+        const controller = new AbortController();
+        const key = configRequestKey;
+        getProblemLanguageConfig(problem.problemId, languageLabel, { signal: controller.signal })
+            .then((problemConfig) => {
+                if (!controller.signal.aborted) {
+                    setLanguageConfig({ key, config: problemConfig, error: '' });
+                }
+            })
+            .catch((requestError) => {
+                if (!controller.signal.aborted) {
+                    setLanguageConfig({
+                        key,
+                        config: null,
+                        error: getJudgeErrorMessage(requestError)
+                    });
+                }
+            });
+
+        return () => controller.abort();
+    }, [problem?.problemId, configRequestKey, languageLabel]);
 
     const resizeTestPanel = (event) => {
         if (event.target.closest('button')) return;
@@ -101,6 +151,7 @@ const ProblemCodingWorkspace = () => {
 
     useEffect(() => {
         if (problem
+            && config
             && codeState.slug === problem.slug
             && codeState.language === language) {
             localStorage.setItem(
@@ -108,7 +159,7 @@ const ProblemCodingWorkspace = () => {
                 codeState.value
             );
         }
-    }, [problem, language, codeState]);
+    }, [problem, config, language, codeState]);
 
     const changeLanguage = (nextLanguage) => {
         if (!problem) return;
@@ -119,6 +170,53 @@ const ProblemCodingWorkspace = () => {
             value: getDraft(problem.slug, nextLanguage)
         });
         setLanguage(nextLanguage);
+        setExecution({ status: 'idle', response: null, error: '', mode: null });
+    };
+
+    const executeCode = async (mode) => {
+        if (executionInFlight.current) return;
+
+        setActiveTestTab('results');
+        if (!code.trim()) {
+            setExecution({
+                status: 'error',
+                response: null,
+                error: 'Add your solution in the editor before running or submitting.',
+                mode
+            });
+            return;
+        }
+        if (!problem?.problemId) {
+            setExecution({
+                status: 'error',
+                response: null,
+                error: 'Problem details are missing an ID. Reload the problem and try again.',
+                mode
+            });
+            return;
+        }
+
+        executionInFlight.current = true;
+        setExecution({ status: mode, response: null, error: '', mode });
+        try {
+            const submit = mode === 'submit' ? submitCode : runCode;
+            const result = await submit({
+                problemId: problem.problemId,
+                language: languageLabel,
+                sourceCode: code,
+                executionMode: mode.toUpperCase()
+            });
+            setExecution({ status: 'done', response: result, error: '', mode });
+        } catch (requestError) {
+            setExecution({
+                status: 'error',
+                response: null,
+                error: getJudgeErrorMessage(requestError),
+                mode
+            });
+        } finally {
+            executionInFlight.current = false;
+        }
     };
 
     if (loading) {
@@ -237,6 +335,7 @@ const ProblemCodingWorkspace = () => {
                                 id="problem-editor-language"
                                 value={language}
                                 onChange={(event) => changeLanguage(event.target.value)}
+                                disabled={executionBusy}
                             >
                                 {LANGUAGES.map((item) => (
                                     <option key={item.id} value={item.id}>{item.label}</option>
@@ -245,7 +344,7 @@ const ProblemCodingWorkspace = () => {
                         </div>
                         <div className="problem-editor-toolbar-actions">
                             <span className="problem-draft-status">
-                                {code ? 'Code saved locally' : 'Starter code unavailable'}
+                                {code ? 'Code saved locally' : configLoading ? 'Loading starter code…' : 'Starter code unavailable'}
                             </span>
                             <button
                                 className="problem-reset-button"
@@ -261,24 +360,28 @@ const ProblemCodingWorkspace = () => {
                             <button
                                 className="problem-run-button"
                                 type="button"
-                                disabled
-                                title="No code execution endpoint is available"
+                                onClick={() => executeCode('run')}
+                                title={configError || 'Run against public test cases'}
+                                disabled={executionBusy}
+                                aria-busy={execution.status === 'run'}
                             >
                                 <svg viewBox="0 0 20 20" aria-hidden="true">
                                     <path d="m7 4.8 8 5.2-8 5.2z" />
                                 </svg>
-                                Run
+                                {execution.status === 'run' ? 'Running…' : 'Run'}
                             </button>
                             <button
                                 className="problem-submit-button"
                                 type="button"
-                                disabled
-                                title="No solution submission endpoint is available"
+                                onClick={() => executeCode('submit')}
+                                title={configError || 'Submit against all test cases'}
+                                disabled={executionBusy}
+                                aria-busy={execution.status === 'submit'}
                             >
                                 <svg viewBox="0 0 20 20" aria-hidden="true">
                                     <path d="M10 14.8V5.2m-4 4 4-4 4 4M4.5 15.5h11" />
                                 </svg>
-                                Submit
+                                {execution.status === 'submit' ? 'Submitting…' : 'Submit'}
                             </button>
                         </div>
                     </div>
@@ -287,7 +390,7 @@ const ProblemCodingWorkspace = () => {
                         <Editor
                             height="100%"
                             language={language}
-                            theme="vs-dark"
+                            theme="vs"
                             value={code}
                             onChange={(value) => setCodeState({
                                 slug,
@@ -365,7 +468,15 @@ const ProblemCodingWorkspace = () => {
                                 </button>
                             </div>
                             {activeTestTab === 'results' && (
-                                <span className="problem-results-unavailable">Not run</span>
+                                <span className={`problem-results-unavailable${execution.status === 'done' ? ' problem-results-verdict' : ''}`}>
+                                    {execution.status === 'done'
+                                        ? execution.response?.verdict || 'Completed'
+                                        : execution.status === 'error'
+                                            ? 'Error'
+                                            : execution.status === 'run' || execution.status === 'submit'
+                                                ? 'Running'
+                                                : 'Not run'}
+                                </span>
                             )}
                         </div>
                         {activeTestTab === 'custom' ? (
@@ -380,29 +491,88 @@ const ProblemCodingWorkspace = () => {
                                     placeholder="Enter custom input"
                                 />
                                 <p className="problem-execution-notice">
-                                    Java is selected. The problem API does not provide starter code or an execution endpoint; this input remains local.
+                                    Custom input is saved locally. Run evaluates the problem&apos;s configured public test cases.
                                 </p>
                             </>
                         ) : (
                             <>
-                                <div className="problem-test-result-grid">
-                                    <div className="problem-output-example">
-                                        <h3>Actual output</h3>
-                                        <pre>No execution result is available.</pre>
+                                {configError && (
+                                    <div className="problem-execution-error" role="alert">
+                                        <span>{configError}</span>
+                                        <button type="button" onClick={() => setConfigRetry((value) => value + 1)}>
+                                            Retry configuration
+                                        </button>
                                     </div>
-                                    <div className="problem-output-example">
-                                        <h3>Expected output</h3>
-                                        <pre>Public examples are shown in the problem description.</pre>
-                                    </div>
-                                    <div className="problem-output-metrics">
-                                        <span>Status <strong>Not run</strong></span>
-                                        <span>Execution time <strong>—</strong></span>
-                                        <span>Memory <strong>—</strong></span>
-                                    </div>
-                                </div>
-                                <p className="problem-execution-notice">
-                                    The problem API does not provide starter code or run/submit endpoints. No execution result is being simulated.
-                                </p>
+                                )}
+                                {execution.error && (
+                                    <p className="problem-execution-error" role="alert">{execution.error}</p>
+                                )}
+                                {(execution.status === 'run' || execution.status === 'submit') && (
+                                    <p className="problem-execution-notice" role="status">
+                                        {execution.status === 'run'
+                                            ? 'Running public test cases…'
+                                            : 'Submitting against all applicable test cases…'}
+                                    </p>
+                                )}
+                                {configLoading && (
+                                    <p className="problem-execution-notice" role="status">Loading language configuration…</p>
+                                )}
+                                {execution.status === 'idle' && !configError && !configLoading && (
+                                    <p className="problem-execution-notice">
+                                        Run checks the configured public test cases. Submit checks all test cases.
+                                    </p>
+                                )}
+                                {execution.response && (
+                                    <>
+                                        <div className="problem-test-result-summary">
+                                            <strong>{execution.response.verdict}</strong>
+                                            <span>
+                                                {execution.response.passedTestCases} / {execution.response.totalTestCases} passed
+                                            </span>
+                                            {execution.response.executionTime != null && (
+                                                <span>{execution.response.executionTime} s</span>
+                                            )}
+                                            {execution.response.memory != null && (
+                                                <span>{execution.response.memory} KB</span>
+                                            )}
+                                        </div>
+                                        <div className="problem-case-list">
+                                            {(execution.response.testCaseResults || []).map((testCase, index) => (
+                                                <article
+                                                    className={`problem-case-result${testCase.passed ? ' is-passed' : ' is-failed'}`}
+                                                    key={testCase.testCaseId ?? index}
+                                                >
+                                                    <header>
+                                                        <strong>Test case {index + 1}</strong>
+                                                        <span>{testCase.status || (testCase.passed ? 'Accepted' : 'Failed')}</span>
+                                                    </header>
+                                                    {testCase.inputData != null && (
+                                                        <div className="problem-case-output">
+                                                            <h3>Input</h3>
+                                                            <pre>{testCase.inputData}</pre>
+                                                        </div>
+                                                    )}
+                                                    {testCase.expectedOutput != null && (
+                                                        <div className="problem-case-output">
+                                                            <h3>Expected output</h3>
+                                                            <pre>{testCase.expectedOutput}</pre>
+                                                        </div>
+                                                    )}
+                                                    {testCase.actualOutput != null && (
+                                                        <div className="problem-case-output">
+                                                            <h3>{testCase.status === 'Compilation Error' ? 'Compiler output' : 'Actual output'}</h3>
+                                                            <pre>{testCase.actualOutput}</pre>
+                                                        </div>
+                                                    )}
+                                                    <footer>
+                                                        {testCase.executionTime != null && <span>{testCase.executionTime} s</span>}
+                                                        {testCase.memory != null && <span>{testCase.memory} KB</span>}
+                                                    </footer>
+                                                </article>
+                                            ))}
+                                        </div>
+                                    </>
+                                )}
                             </>
                         )}
                     </section>
@@ -410,6 +580,11 @@ const ProblemCodingWorkspace = () => {
             </div>
         </main>
     );
+};
+
+const ProblemCodingWorkspace = () => {
+    const { slug } = useParams();
+    return <ProblemCodingWorkspaceContent key={slug} />;
 };
 
 export default ProblemCodingWorkspace;

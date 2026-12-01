@@ -26,9 +26,17 @@ public class JwtAuthenticationFilter implements WebFilter {
             WebFilterChain chain) {
 
         String path = exchange.getRequest().getURI().getPath();
+        boolean battleWebSocketUpgrade =
+                "/battle-ws".equals(path)
+                        && "websocket".equalsIgnoreCase(
+                                exchange.getRequest().getHeaders().getFirst(HttpHeaders.UPGRADE)
+                        );
 
         if (path.startsWith("/auth/") || path.equals("/auth")
-                || path.equals("/ws") || path.startsWith("/ws/")) {
+                || path.equals("/ws") || path.startsWith("/ws/")
+                || battleWebSocketUpgrade
+                || path.equals("/actuator/health")
+                || path.startsWith("/actuator/gateway/")) {
             return chain.filter(exchange);
         }
 

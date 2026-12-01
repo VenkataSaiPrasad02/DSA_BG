@@ -17,7 +17,7 @@ public class Judge0SubmissionResponse {
 
     private String message;
 
-    private String time;
+    private Double time;
 
     private Integer memory;
 

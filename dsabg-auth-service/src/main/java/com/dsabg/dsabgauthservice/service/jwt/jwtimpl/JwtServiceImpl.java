@@ -22,8 +22,7 @@ public class JwtServiceImpl implements JwtService {
 
     public JwtServiceImpl(
             @Value("${app.jwt.secret:${JWT_SECRET:}}") String secret,
-            @Value("${app.jwt.expiration-ms:${JWT_EXPIRATION:3600000}}") long expirationMs) {
-
+            @Value("${app.jwt.expiration-ms:${JWT_EXPIRATION}}") long expirationMs) {
         if (secret == null || secret.isBlank()) {
             throw new IllegalArgumentException(
                     "JWT secret is required. Configure app.jwt.secret or JWT_SECRET."

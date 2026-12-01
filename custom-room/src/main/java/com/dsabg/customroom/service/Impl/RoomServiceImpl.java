@@ -1,6 +1,8 @@
 package com.dsabg.customroom.service.Impl;
 
 import com.dsabg.customroom.dto.request.CreateRoomRequest;
+import com.dsabg.customroom.client.BattleClient;
+import com.dsabg.customroom.dto.response.BattleResponse;
 import com.dsabg.customroom.dto.response.RoomEvent;
 import com.dsabg.customroom.dto.response.RoomMemberResponse;
 import com.dsabg.customroom.dto.response.RoomResponse;
@@ -38,6 +40,7 @@ public class RoomServiceImpl implements RoomService {
     private final PasswordEncoderUtil passwordEncoderUtil;
     private final ApplicationEventPublisher applicationEventPublisher;
     private final RoomSettingsRepository roomSettingsRepository;
+    private final BattleClient battleClient;
 
     @Override
     public List<Room> getRooms() {
@@ -525,5 +528,44 @@ public class RoomServiceImpl implements RoomService {
         applicationEventPublisher.publishEvent(
                 new BattleCountdownEvent(roomCode)
         );
+    }
+
+    @Override
+    @Transactional
+    public void completeBattle(Long roomCode, String userId, Long battleId) {
+        Room room = roomRepository.findByRoomCodeForUpdate(roomCode)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Room not found"
+                ));
+
+        if (!room.getHostUserId().equals(userId)
+                && !roomMemberRepository.existsByRoom_RoomCodeAndUserId(roomCode, userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You are not a participant in this room"
+            );
+        }
+
+        BattleResponse result = battleClient.getBattleResults(battleId);
+        if (result == null
+                || !battleId.equals(result.battleId())
+                || !roomCode.equals(result.roomId())
+                || !"COMPLETED".equals(result.status())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "The battle has not been completed"
+            );
+        }
+
+        if (room.getStatus() == RoomStatus.WAITING) return;
+        if (room.getStatus() != RoomStatus.IN_BATTLE) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Room is not in a battle"
+            );
+        }
+
+        room.setStatus(RoomStatus.WAITING);
+        publishRoomUpdated(room, null);
     }
 }

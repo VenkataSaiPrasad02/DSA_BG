@@ -8,8 +8,6 @@ import '../../styles/Aside.css';
  */
 const SIDEBAR_ITEMS = [
     { to: '/dashboard', label: 'Overview', icon: '⌂' },
-    { to: '/battles', label: 'Battle lobby', icon: '</>' },
-    { to: '/custom-rooms', label: 'Custom rooms', icon: '▤' },
     { to: '/problems', label: 'All Problems', icon: '≡' },
     { to: '/friends', label: 'Find players', icon: '+' },
     { to: '/friends/requests', label: 'Requests', icon: '◇' },
@@ -40,7 +38,7 @@ const Aside = () => {
                         <li key={to} className="aside-item">
                             <NavLink
                                 to={to}
-                                end
+                                end={to === '/dashboard'}
                                 className={({ isActive }) =>
                                     `aside-link${isActive ? ' aside-link--active' : ''}`
                                 }

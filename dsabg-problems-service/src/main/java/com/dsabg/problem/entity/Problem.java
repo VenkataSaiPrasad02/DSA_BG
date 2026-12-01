@@ -1,6 +1,7 @@
 
 package com.dsabg.problem.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -33,6 +34,7 @@ public class Problem {
     @Column(nullable = false)
     private Difficulty difficulty;
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "problems", fetch = FetchType.LAZY)
     private Set<Pattern> patterns = new HashSet<>();
 
@@ -50,6 +52,7 @@ public class Problem {
     private ProblemStatus status = ProblemStatus.DRAFT;
 
 
+    @JsonIgnore
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "problem_categories",

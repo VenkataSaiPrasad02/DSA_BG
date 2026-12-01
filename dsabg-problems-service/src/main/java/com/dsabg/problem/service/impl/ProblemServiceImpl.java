@@ -437,15 +437,42 @@ public class ProblemServiceImpl implements ProblemService {
         );
     }
 
-    public List<TestCaseResponse> getActiveTestCases(Long problemId) {
+    public List<TestCaseResponse> getActiveTestCases(Long problemId, String executionMode) {
 
-        return problemTestCaseRepository
-                .findByProblem_ProblemIdAndIsActiveTrueOrderByDisplayOrderAsc(problemId)
-                .stream()
+        List<ProblemTestCase> testCases;
+
+        if ("RUN".equalsIgnoreCase(executionMode)) {
+            testCases = problemTestCaseRepository
+                    .findByProblem_ProblemIdAndIsActiveTrueAndIsPublicTrueAndIsHiddenFalseOrderByDisplayOrderAsc(
+                            problemId);
+            if (testCases.isEmpty()) {
+                return problemExampleRepository
+                        .findByProblemProblemIdOrderByDisplayOrderAsc(problemId)
+                        .stream()
+                        .map(example -> new TestCaseResponse(
+                                example.getExampleId(),
+                                example.getInputData(),
+                                example.getExpectedOutput(),
+                                false,
+                                true,
+                                true,
+                                example.getDisplayOrder()
+                        ))
+                        .toList();
+            }
+        } else {
+            testCases = problemTestCaseRepository
+                    .findByProblem_ProblemIdAndIsActiveTrueOrderByDisplayOrderAsc(problemId);
+        }
+
+        return testCases.stream()
                 .map(testCase -> new TestCaseResponse(
                         testCase.getTestCaseId(),
                         testCase.getInputData(),
                         testCase.getExpectedOutput(),
+                        testCase.getIsHidden(),
+                        testCase.getIsPublic(),
+                        testCase.getIsActive(),
                         testCase.getDisplayOrder()
                 ))
                 .toList();

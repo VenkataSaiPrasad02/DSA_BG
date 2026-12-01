@@ -22,6 +22,6 @@ public interface ProblemService {
 
     ProblemResponse createProblem(ProblemRequest request);
 
-    List<TestCaseResponse> getActiveTestCases(Long problemId);
+    List<TestCaseResponse> getActiveTestCases(Long problemId, String executionMode);
 
 }

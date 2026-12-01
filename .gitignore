@@ -1,0 +1,26 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven
+**/target/
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+
+# IDE files
+.idea/
+.vscode/
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log
+
+# Generated reports
+dsabg-auth-frontend/report.*.json
+
+# OS files
+Thumbs.db
+Desktop.ini

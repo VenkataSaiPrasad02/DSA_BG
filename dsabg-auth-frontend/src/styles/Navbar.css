@@ -1,8 +1,8 @@
 .navbar {
-  background-color: #141419;
+  background-color: var(--ds-subtle);
   padding: 0 24px;
   flex-shrink: 0;
-  border-bottom: 1px solid #292830;
+  border-bottom: 1px solid var(--ds-border);
 }
 
 .navbar-list {
@@ -40,8 +40,8 @@
 }
 
 .navbar-link--active {
-  color: #d3c4ff;
-  border-bottom-color: #a78bfa;
+  color: var(--ds-muted);
+  border-bottom-color: var(--ds-border);
 }
 
 @media (max-width: 700px) {

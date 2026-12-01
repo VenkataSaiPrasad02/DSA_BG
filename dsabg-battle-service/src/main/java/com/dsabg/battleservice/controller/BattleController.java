@@ -2,9 +2,11 @@ package com.dsabg.battleservice.controller;
 
 import com.dsabg.battleservice.dto.request.AcceptedSubmissionRequest;
 import com.dsabg.battleservice.dto.request.CreateBattleRequest;
+import com.dsabg.battleservice.dto.request.CreateRoomBattleRequest;
 import com.dsabg.battleservice.dto.response.BattleProblemResponse;
 import com.dsabg.battleservice.dto.response.BattleResponse;
 import com.dsabg.battleservice.dto.response.BattleResultResponse;
+import com.dsabg.battleservice.dto.response.BattleWorkspaceResponse;
 import com.dsabg.battleservice.service.BattleService;
 
 import jakarta.validation.Valid;
@@ -29,6 +31,21 @@ public class BattleController {
             @Valid @RequestBody CreateBattleRequest request) {
 
         return battleService.createBattle(request);
+    }
+
+    @PostMapping("/room")
+    @ResponseStatus(HttpStatus.CREATED)
+    public BattleResponse createRoomBattle(
+            @Valid @RequestBody CreateRoomBattleRequest request) {
+
+        return battleService.createRoomBattle(request);
+    }
+
+    @GetMapping("/room/{roomId}/current")
+    public BattleWorkspaceResponse getCurrentBattle(
+            @PathVariable Long roomId) {
+
+        return battleService.getCurrentBattle(roomId);
     }
 
     @GetMapping("/{battleId}/problems")

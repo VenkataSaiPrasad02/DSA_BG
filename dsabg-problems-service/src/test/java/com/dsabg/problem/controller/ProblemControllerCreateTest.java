@@ -8,7 +8,9 @@ import com.dsabg.problem.dto.response.LanguageConfigResponse;
 import com.dsabg.problem.dto.response.PatternResponse;
 import com.dsabg.problem.dto.response.ProblemExampleResponse;
 import com.dsabg.problem.dto.response.ProblemResponse;
+import com.dsabg.problem.entity.Category;
 import com.dsabg.problem.entity.Problem;
+import com.dsabg.problem.repository.CategoryRepository;
 import com.dsabg.problem.repository.ProblemRepository;
 import com.dsabg.problem.service.ProblemService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -40,8 +42,30 @@ class ProblemControllerCreateTest {
     @MockitoBean
     private ProblemRepository problemRepository;
 
+    @MockitoBean
+    private CategoryRepository categoryRepository;
+
     @Autowired
     private ObjectMapper objectMapper;
+
+    @Test
+    void getEligibleProblemsByRoomCategoriesMatchesCategoryLabels() throws Exception {
+        Category arrayCategory = new Category();
+        arrayCategory.setCategoryId(12L);
+        arrayCategory.setName("Array");
+        when(categoryRepository.findAll()).thenReturn(List.of(arrayCategory));
+        when(problemRepository.findEligibleProblemIds(
+                List.of(12L),
+                Problem.Difficulty.MEDIUM
+        )).thenReturn(List.of(81L, 82L));
+
+        mockMvc.perform(get("/problem/internal/eligible-by-categories")
+                        .param("categories", "ARRAYS")
+                        .param("difficulty", "MEDIUM"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0]").value(81))
+                .andExpect(jsonPath("$[1]").value(82));
+    }
 
     @Test
     void createProblem_withValidRequest_shouldReturn201AndProblemResponse() throws Exception {

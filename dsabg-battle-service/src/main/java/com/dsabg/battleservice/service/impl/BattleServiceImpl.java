@@ -3,17 +3,22 @@ package com.dsabg.battleservice.service.impl;
 
 import com.dsabg.battleservice.client.ProblemServiceClient;
 import com.dsabg.battleservice.dto.request.CreateBattleRequest;
+import com.dsabg.battleservice.dto.request.CreateRoomBattleRequest;
 import com.dsabg.battleservice.dto.request.ParticipantRequest;
 import com.dsabg.battleservice.dto.response.*;
 import com.dsabg.battleservice.entity.*;
 import com.dsabg.battleservice.enums.*;
+import com.dsabg.battleservice.events.BattleResultEvent;
 import com.dsabg.battleservice.repository.*;
 import com.dsabg.battleservice.service.BattleService;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.time.LocalDateTime;
 import java.time.Duration;
@@ -29,21 +34,63 @@ public class BattleServiceImpl implements BattleService {
     private final BattleProblemProgressRepository progressRepository;
     private final BattleParticipantRepository participantRepository;
     private final ProblemServiceClient problemServiceClient;
+    private final SimpMessagingTemplate messagingTemplate;
 
     @Override
     @Transactional
     public BattleResponse createBattle(CreateBattleRequest request) {
-
-        // 1. Fetch eligible problem IDs
         List<Long> eligibleProblemIds =
                 problemServiceClient.getEligibleProblemIds(
                         request.categoryIds(),
                         request.difficulty().name()
                 );
 
-        // 2. Validate availability
-        if (eligibleProblemIds.size() < request.numberOfProblems()) {
-            throw new IllegalArgumentException(
+        return createBattle(
+                request.roomId(),
+                eligibleProblemIds,
+                request.difficulty(),
+                request.numberOfProblems(),
+                request.participants()
+        );
+    }
+
+    @Override
+    @Transactional
+    public BattleResponse createRoomBattle(CreateRoomBattleRequest request) {
+        Optional<Battle> activeBattle = battleRepository
+                .findFirstByRoomIdAndStatusOrderByBattleNumberDesc(
+                        request.roomId(),
+                        BattleStatus.IN_BATTLE
+                );
+        if (activeBattle.isPresent()) {
+            return toBattleResponse(activeBattle.get());
+        }
+
+        List<Long> eligibleProblemIds =
+                problemServiceClient.getEligibleProblemIdsByCategories(
+                        request.categories(),
+                        request.difficulty().name()
+                );
+
+        return createBattle(
+                request.roomId(),
+                eligibleProblemIds,
+                request.difficulty(),
+                request.numberOfProblems(),
+                request.participants()
+        );
+    }
+
+    private BattleResponse createBattle(
+            Long roomId,
+            List<Long> eligibleProblemIds,
+            Difficulty difficulty,
+            Integer numberOfProblems,
+            List<ParticipantRequest> participants
+    ) {
+        if (eligibleProblemIds.size() < numberOfProblems) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
                     "Not enough eligible problems available"
             );
         }
@@ -55,36 +102,39 @@ public class BattleServiceImpl implements BattleService {
         Collections.shuffle(selectedProblemIds);
 
         List<Long> allocatedProblemIds = new ArrayList<>(
-                selectedProblemIds.subList(0, request.numberOfProblems())
+                selectedProblemIds.subList(0, numberOfProblems)
         );
 
-        // 4. Validate duplicate participants
-        long uniqueUsers = request.participants()
+        long uniqueUsers = participants
                 .stream()
                 .map(ParticipantRequest::userId)
                 .distinct()
                 .count();
 
-        if (uniqueUsers != request.participants().size()) {
+        if (uniqueUsers != participants.size()) {
             throw new IllegalArgumentException(
                     "Duplicate participants found"
             );
         }
 
         // 5. Generate battle number
-        Integer battleNumber = battleRepository
-                .findFirstByRoomIdOrderByBattleNumberDesc(request.roomId())
-                .map(battle -> battle.getBattleNumber() + 1)
-                .orElse(1);
+        Integer battleNumber = 1;
+
+        if (roomId != null) {
+            battleNumber = battleRepository
+                    .findFirstByRoomIdOrderByBattleNumberDesc(roomId)
+                    .map(battle -> battle.getBattleNumber() + 1)
+                    .orElse(1);
+        }
 
         // 6. Create battle
         LocalDateTime now = LocalDateTime.now();
 
         Battle battle = Battle.builder()
-                .roomId(request.roomId())
+                .roomId(roomId)
                 .battleNumber(battleNumber)
                 .status(BattleStatus.IN_BATTLE)
-                .totalProblems(request.numberOfProblems())
+                .totalProblems(numberOfProblems)
                 .createdAt(now)
                 .startedAt(now)
                 .build();
@@ -92,8 +142,8 @@ public class BattleServiceImpl implements BattleService {
         battleRepository.save(battle);
 
         // 7. Save participants
-        List<BattleParticipant> participants =
-                request.participants().stream()
+        List<BattleParticipant> battleParticipants =
+                participants.stream()
                         .map(participant -> BattleParticipant.builder()
                                 .battle(battle)
                                 .userId(participant.userId())
@@ -103,7 +153,7 @@ public class BattleServiceImpl implements BattleService {
                                 .build())
                         .toList();
 
-        participantRepository.saveAll(participants);
+        participantRepository.saveAll(battleParticipants);
 
         // 8. Save allocated problems
         List<BattleProblem> battleProblems = new ArrayList<>();
@@ -141,6 +191,10 @@ public class BattleServiceImpl implements BattleService {
         progressRepository.saveAll(progressRecords);
 
         // 10. Return response
+        return toBattleResponse(battle);
+    }
+
+    private BattleResponse toBattleResponse(Battle battle) {
         return new BattleResponse(
                 battle.getBattleId(),
                 battle.getRoomId(),
@@ -148,6 +202,29 @@ public class BattleServiceImpl implements BattleService {
                 battle.getTotalProblems(),
                 battle.getStatus().name(),
                 battle.getStartedAt()
+        );
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public BattleWorkspaceResponse getCurrentBattle(Long roomId) {
+        Battle battle = battleRepository.findFirstByRoomIdOrderByBattleNumberDesc(roomId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Battle not found for room"
+                ));
+        List<BattleProblemResponse> problems = battleProblemRepository
+                .findByBattleBattleIdOrderBySequenceNumberAsc(battle.getBattleId())
+                .stream()
+                .map(problem -> new BattleProblemResponse(
+                        problem.getProblemId(),
+                        problem.getSequenceNumber()
+                ))
+                .toList();
+        return new BattleWorkspaceResponse(
+                battle.getBattleId(),
+                battle.getTotalProblems(),
+                problems
         );
     }
 
@@ -223,37 +300,54 @@ public class BattleServiceImpl implements BattleService {
         progressRepository.save(progress);
 
         // 8. Check whether this team completed all problems
-        if (hasCompletedAllProblems(battleId, participant.getTeam())) {
+        if (hasCompletedAllProblems(battleId, participant.getTeam(), battle.getTotalProblems())) {
 
             battle.setStatus(BattleStatus.COMPLETED);
             battle.setWinningTeam(participant.getTeam());
             battle.setEndedAt(LocalDateTime.now());
 
             battleRepository.save(battle);
+
+            BattleResultEvent resultEvent = BattleResultEvent.builder()
+                    .battleId(battle.getBattleId())
+                    .winningTeam(battle.getWinningTeam())
+                    .endedAt(battle.getEndedAt())
+                    .build();
+
+            messagingTemplate.convertAndSend(
+                    "/topic/battles/" + battle.getBattleId() + "/result",
+                    resultEvent
+            );
         }
     }
 
     // Check whether all problems are solved by a team
-    private boolean hasCompletedAllProblems(Long battleId, Team team) {
+    private boolean hasCompletedAllProblems(
+            Long battleId,
+            Team team,
+            Integer totalProblems
+    ) {
 
         List<BattleProblemProgress> progressRecords =
                 progressRepository.findByBattleProblemBattleBattleIdAndTeam(
                         battleId, team
                 );
 
-        return !progressRecords.isEmpty()
+        return progressRecords.size() == totalProblems
                 && progressRecords.stream()
                 .allMatch(progress ->
                         progress.getStatus() == ProblemProgressStatus.SOLVED
                 );
     }
-
     @Override
     @Transactional(readOnly = true)
     public BattleResultResponse getBattleResults(Long battleId) {
 
         Battle battle = battleRepository.findById(battleId)
                 .orElseThrow(() -> new RuntimeException("Battle not found"));
+
+        LocalDateTime battleStartedAt = Optional.ofNullable(battle.getStartedAt())
+                .orElse(battle.getCreatedAt());
 
         List<TeamResultResponse> teamResults = new ArrayList<>();
 
@@ -277,7 +371,7 @@ public class BattleServiceImpl implements BattleService {
                     );
 
             // Calculate MVP
-            PlayerMvpResponse mvp = calculateMvp(participants, progressRecords);
+            PlayerMvpResponse mvp = calculateMvp(participants, progressRecords, battleStartedAt);
 
             // Calculate team completion time
             Long completionTimeMillis = null;
@@ -289,9 +383,9 @@ public class BattleServiceImpl implements BattleService {
                         .max(LocalDateTime::compareTo)
                         .orElse(null);
 
-                if (lastSolvedAt != null) {
+                if (lastSolvedAt != null && battleStartedAt != null) {
                     completionTimeMillis = Duration.between(
-                            battle.getStartedAt(),
+                            battleStartedAt,
                             lastSolvedAt
                     ).toMillis();
                 }
@@ -301,6 +395,10 @@ public class BattleServiceImpl implements BattleService {
                     team,
                     battle.getTotalProblems(),
                     (int) solvedCount,
+                    progressRecords.stream()
+                            .filter(progress -> progress.getStatus() == ProblemProgressStatus.SOLVED)
+                            .map(progress -> progress.getBattleProblem().getProblemId())
+                            .toList(),
                     completionTimeMillis,
                     mvp
             ));
@@ -319,24 +417,64 @@ public class BattleServiceImpl implements BattleService {
 
     private PlayerMvpResponse calculateMvp(
             List<BattleParticipant> participants,
-            List<BattleProblemProgress> progressList
+            List<BattleProblemProgress> progressList,
+            LocalDateTime battleStartedAt
     ) {
 
-        Map<String, Long> solvedCount = progressList.stream()
-                .filter(progress -> progress.getSolvedBy() != null)
-                .collect(Collectors.groupingBy(
-                        BattleProblemProgress::getSolvedBy,
-                        Collectors.counting()
-                ));
+        Map<String, List<BattleProblemProgress>> playerProgress =
+                progressList.stream()
+                        .filter(progress -> progress.getSolvedBy() != null)
+                        .collect(Collectors.groupingBy(
+                                BattleProblemProgress::getSolvedBy
+                        ));
 
         return participants.stream()
-                .map(participant -> new PlayerMvpResponse(
-                        participant.getUserId(),
-                        participant.getDisplayName(),
-                        solvedCount.getOrDefault(participant.getUserId(), 0L).intValue()
+                .filter(participant ->
+                        playerProgress.containsKey(participant.getUserId())
+                )
+                .map(participant -> {
+                    List<BattleProblemProgress> solvedProblems =
+                            playerProgress.get(participant.getUserId());
+
+                    int solvedCount = solvedProblems.size();
+
+                    long totalSolveTimeMillis = solvedProblems.stream()
+                            .map(BattleProblemProgress::getSolvedAt)
+                            .filter(Objects::nonNull)
+                            .mapToLong(solvedAt ->
+                                    battleStartedAt == null
+                                            ? 0L
+                                            : Duration.between(
+                                                    battleStartedAt,
+                                                    solvedAt
+                                            ).toMillis()
+                            )
+                            .sum();
+
+                    return new MvpCandidate(
+                            participant.getUserId(),
+                            participant.getDisplayName(),
+                            solvedCount,
+                            totalSolveTimeMillis
+                    );
+                })
+                .max(
+                        Comparator.comparingInt(MvpCandidate::problemsSolved)
+                                .thenComparingLong(candidate ->
+                                        -candidate.totalSolveTimeMillis()
+                                )
+                )
+                .map(candidate -> new PlayerMvpResponse(
+                        candidate.userId(),
+                        candidate.displayName(),
+                        candidate.problemsSolved()
                 ))
-                .filter(player -> player.problemsSolved() > 0)
-                .max(Comparator.comparingInt(PlayerMvpResponse::problemsSolved))
                 .orElse(null);
     }
+    private record MvpCandidate(
+            String userId,
+            String displayName,
+            int problemsSolved,
+            long totalSolveTimeMillis
+    ) {}
 }

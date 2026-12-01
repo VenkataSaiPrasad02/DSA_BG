@@ -27,6 +27,9 @@ export const kickRoomMember = (roomCode, targetUserId) =>
 export const startBattle = (roomCode) =>
     API.post(`/room/${roomCode}/start`);
 
+export const completeBattleRoom = (roomCode, battleId) =>
+    API.post(`/room/${encodeURIComponent(roomCode)}/complete`, { battleId });
+
 export const getRoomErrorMessage = (error) => {
     const status = error.response?.status;
     const response = error.response?.data;

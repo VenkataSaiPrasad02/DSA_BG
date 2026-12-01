@@ -16,6 +16,11 @@ public interface BattleRepository extends JpaRepository<Battle, Long> {
 
     Optional<Battle> findFirstByRoomIdOrderByBattleNumberDesc(Long roomId);
 
+    Optional<Battle> findFirstByRoomIdAndStatusOrderByBattleNumberDesc(
+            Long roomId,
+            BattleStatus status
+    );
+
     boolean existsByRoomIdAndStatus(Long roomId, BattleStatus status);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

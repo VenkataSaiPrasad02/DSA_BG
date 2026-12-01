@@ -1,7 +1,23 @@
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, 'Segoe UI', sans-serif;
-  color: #f2f1f5;
-  background: #101014;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #171717;
+  color-scheme: light;
+  --ds-bg: #ffffff;
+  --ds-surface: #ffffff;
+  --ds-subtle: #f5f5f5;
+  --ds-hover: #f0f0f0;
+  --ds-text: #171717;
+  --ds-muted: #737373;
+  --ds-border: #e5e5e5;
+  --ds-accent: #334e68;
+  --ds-accent-hover: #263b52;
+  --ds-accent-soft: rgb(51 78 104 / 14%);
+  --ds-success: var(--ds-accent);
+  --ds-danger: var(--ds-text);
+  --ds-warning: var(--ds-muted);
+  --ds-radius-sm: 5px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 10px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -19,7 +35,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #101014;
+  background: var(--ds-bg);
+  color: var(--ds-text);
 }
 
 button,
@@ -29,8 +46,11 @@ textarea {
 }
 
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #a78bfa;
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ds-accent);
   outline-offset: 3px;
 }
 
