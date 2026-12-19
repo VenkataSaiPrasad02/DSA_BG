@@ -24,7 +24,7 @@ spring:
             - id: dsabg-friends-service
               uri: http://localhost:8083
               predicates:
-                - Path=/search/**
+                - Path=/player/**
               
 
             - id: dsabg-custom-room-service
