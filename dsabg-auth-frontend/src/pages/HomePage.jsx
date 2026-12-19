@@ -1,5 +1,7 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/layout/Header';
+import { getPendingFriendRequests } from '../services/friendsService';
 import '../styles/HomePage.css';
 
 const LEFT_LINKS = [
@@ -17,7 +19,7 @@ const RIGHT_LINKS = [
     { label: 'Leaderboard', icon: '↗', comingSoon: true },
 ];
 
-const FeatureLinks = ({ items, label }) => (
+const FeatureLinks = ({ items, label, pendingFriendRequests = 0 }) => (
     <nav className="home-feature-nav" aria-label={label}>
         {items.map(({ to, label: itemLabel, icon, comingSoon }) => (
             comingSoon ? (
@@ -27,9 +29,27 @@ const FeatureLinks = ({ items, label }) => (
                     <span className="home-feature-status">Coming soon</span>
                 </span>
             ) : (
-                <Link className="home-feature-link" to={to} key={to}>
+                <Link
+                    className={`home-feature-link${
+                        itemLabel === 'Find Players' && pendingFriendRequests > 0
+                            ? ' home-feature-link--has-requests'
+                            : ''
+                    }`}
+                    to={to}
+                    key={to}
+                >
                     <span className="home-feature-icon" aria-hidden="true">{icon}</span>
                     <span>{itemLabel}</span>
+                    {itemLabel === 'Find Players' && pendingFriendRequests > 0 && (
+                        <span
+                            className="home-feature-notification"
+                            aria-label={`${pendingFriendRequests} pending friend requests`}
+                        >
+                            <span aria-hidden="true" />
+                            <span className="home-feature-notification-label">Friend Requests</span>
+                            <strong>{pendingFriendRequests}</strong>
+                        </span>
+                    )}
                     <span className="home-feature-arrow" aria-hidden="true">→</span>
                 </Link>
             )
@@ -37,14 +57,46 @@ const FeatureLinks = ({ items, label }) => (
     </nav>
 );
 
-const HomePage = () => (
-    <div className="home-page">
-        <Header />
-        <main className="public-home-main" id="main-content">
-            <div className="home-layout">
-                <FeatureLinks items={LEFT_LINKS} label="Practice and competition" />
+const HomePage = () => {
+    const [pendingFriendRequests, setPendingFriendRequests] = useState(0);
 
-                <section className="home-hero" aria-labelledby="home-title">
+    useEffect(() => {
+        let active = true;
+
+        const loadPendingRequests = async () => {
+            try {
+                const requests = await getPendingFriendRequests();
+                if (active) {
+                    setPendingFriendRequests(Array.isArray(requests) ? requests.length : 0);
+                }
+            } catch {
+                if (active) setPendingFriendRequests(0);
+            }
+        };
+
+        loadPendingRequests();
+        const intervalId = window.setInterval(loadPendingRequests, 30000);
+
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'visible') loadPendingRequests();
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+
+        return () => {
+            active = false;
+            window.clearInterval(intervalId);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+        };
+    }, []);
+
+    return (
+        <div className="home-page">
+            <Header />
+            <main className="public-home-main" id="main-content">
+                <div className="home-layout">
+                    <FeatureLinks items={LEFT_LINKS} label="Practice and competition" />
+
+                    <section className="home-hero" aria-labelledby="home-title">
                     <svg
                         className="home-hero-emblem"
                         viewBox="0 0 400 400"
@@ -76,12 +128,17 @@ const HomePage = () => (
                             </Link>
                         </nav>
                     </div>
-                </section>
+                    </section>
 
-                <FeatureLinks items={RIGHT_LINKS} label="Rooms and players" />
-            </div>
-        </main>
-    </div>
-);
+                    <FeatureLinks
+                        items={RIGHT_LINKS}
+                        label="Rooms and players"
+                        pendingFriendRequests={pendingFriendRequests}
+                    />
+                </div>
+            </main>
+        </div>
+    );
+};
 
 export default HomePage;

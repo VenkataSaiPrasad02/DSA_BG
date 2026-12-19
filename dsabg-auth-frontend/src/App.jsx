@@ -12,7 +12,6 @@ import HomePage from './pages/HomePage';
 import OAuth2RedirectHandler from './pages/OAuth2RedirectHandler';
 import Profile from './pages/Profile';
 import Friends from './pages/Friends';
-import FriendRequests from './pages/FriendRequests';
 import FriendsList from './pages/FriendsList';
 import BattleLobby from './pages/BattleLobby';
 import CustomRooms from './pages/CustomRooms';
@@ -65,7 +64,7 @@ function App() {
                         <Route path="/profile" element={<Profile />} />
                         <Route path="/profile/:userId" element={<Profile />} />
                         <Route path="/friends" element={<Friends />} />
-                        <Route path="/friends/requests" element={<FriendRequests />} />
+                        <Route path="/friends/requests" element={<Friends />} />
                         <Route path="/friends/list" element={<FriendsList />} />
                         <Route path="/battles" element={<BattleLobby />} />
                         <Route path="/custom-rooms" element={<CustomRooms />} />

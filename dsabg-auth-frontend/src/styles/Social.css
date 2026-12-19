@@ -38,6 +38,79 @@
     line-height: 1.7;
 }
 
+.social-incoming-requests {
+    max-width: 760px;
+    margin: 0 0 20px;
+    color: var(--ds-text);
+}
+
+.social-incoming-requests-heading {
+    margin-bottom: 10px;
+}
+
+.social-incoming-requests-heading .social-eyebrow {
+    margin-bottom: 5px;
+    color: var(--ds-muted);
+}
+
+.social-incoming-requests-heading h2 {
+    margin: 0;
+    color: var(--ds-text);
+    font-size: 17px;
+}
+
+.social-incoming-requests .social-list-card {
+    border-color: var(--ds-border);
+    background: var(--ds-surface);
+    color: var(--ds-text);
+}
+
+.social-incoming-requests .player-avatar {
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
+    color: var(--ds-accent);
+}
+
+.social-incoming-requests .social-list-info a {
+    color: var(--ds-text);
+}
+
+.social-incoming-requests .player-id,
+.social-incoming-requests .social-loading {
+    color: var(--ds-muted);
+}
+
+.social-incoming-requests .social-primary-button {
+    border-color: var(--ds-accent);
+    background: var(--ds-accent);
+    color: #ffffff;
+}
+
+.social-incoming-requests .social-secondary-button {
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
+    color: var(--ds-text);
+}
+
+.social-incoming-requests .social-empty {
+    border-color: var(--ds-border);
+    background: var(--ds-subtle);
+}
+
+.social-incoming-requests .social-empty h2 {
+    color: var(--ds-text);
+}
+
+.social-incoming-requests .social-empty p {
+    color: var(--ds-muted);
+}
+
+.social-incoming-requests .social-empty-mark {
+    border-color: var(--ds-border);
+    background: var(--ds-surface);
+    color: var(--ds-accent);
+}
+
 .social-search {
     max-width: 760px;
     padding: 22px;

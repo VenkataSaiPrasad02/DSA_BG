@@ -7,7 +7,7 @@ import {
 } from '../services/friendsService';
 import '../styles/Social.css';
 
-const FriendRequests = () => {
+const FriendRequests = ({ onRequestsChange }) => {
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [busyId, setBusyId] = useState(null);
@@ -16,32 +16,47 @@ const FriendRequests = () => {
     useEffect(() => {
         let active = true;
 
-        getPendingFriendRequests()
-            .then((data) => {
-                if (active) setRequests(data);
-            })
-            .catch((requestError) => {
+        const loadPendingRequests = async () => {
+            try {
+                const data = await getPendingFriendRequests();
+                if (active) {
+                    setRequests(data);
+                    onRequestsChange?.(data.length);
+                    setError('');
+                }
+            } catch (requestError) {
                 if (active) {
                     setError(
                         requestError.response?.data?.message ||
                         'Could not load friend requests.'
                     );
                 }
-            })
-            .finally(() => {
+            } finally {
                 if (active) setLoading(false);
-            });
+            }
+        };
+
+        loadPendingRequests();
+        const intervalId = window.setInterval(loadPendingRequests, 30000);
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'visible') loadPendingRequests();
+        };
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         return () => {
             active = false;
+            window.clearInterval(intervalId);
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
-    }, []);
+    }, [onRequestsChange]);
 
     const handleRetry = async () => {
         setLoading(true);
         setError('');
         try {
-            setRequests(await getPendingFriendRequests());
+            const data = await getPendingFriendRequests();
+            setRequests(data);
+            onRequestsChange?.(data.length);
         } catch (requestError) {
             setError(
                 requestError.response?.data?.message ||
@@ -58,7 +73,11 @@ const FriendRequests = () => {
         try {
             if (action === 'accept') await acceptFriendRequest(requestId);
             else await rejectFriendRequest(requestId);
-            setRequests((current) => current.filter((request) => request.id !== requestId));
+            setRequests((current) => {
+                const nextRequests = current.filter((request) => request.id !== requestId);
+                onRequestsChange?.(nextRequests.length);
+                return nextRequests;
+            });
         } catch (requestError) {
             setError(
                 requestError.response?.data?.message ||
@@ -70,15 +89,7 @@ const FriendRequests = () => {
     };
 
     return (
-        <section className="social-page">
-            <header className="social-heading">
-                <div>
-                    <span className="social-eyebrow">YOUR NETWORK</span>
-                    <h1>Friend requests</h1>
-                    <p>Choose who joins your crew.</p>
-                </div>
-            </header>
-
+        <div className="social-request-content">
             {error && (
                 <p className="social-message social-message--error" role="alert">
                     {error}
@@ -134,7 +145,7 @@ const FriendRequests = () => {
                     <p>New friend requests will show up here.</p>
                 </div>
             )}
-        </section>
+        </div>
     );
 };
 

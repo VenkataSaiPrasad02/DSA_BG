@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { sendFriendRequest, searchPlayerById } from '../services/friendsService';
+import { getPendingFriendRequests, sendFriendRequest, searchPlayerById } from '../services/friendsService';
+import FriendRequests from './FriendRequests';
 import '../styles/Social.css';
 
 const Friends = () => {
@@ -11,6 +12,31 @@ const Friends = () => {
     const [sent, setSent] = useState(false);
     const [error, setError] = useState('');
     const [message, setMessage] = useState('');
+    const [pendingCount, setPendingCount] = useState(0);
+
+    useEffect(() => {
+        let active = true;
+
+        const loadPendingRequests = async () => {
+            try {
+                const requests = await getPendingFriendRequests();
+                if (!active) return;
+                const count = Array.isArray(requests) ? requests.length : 0;
+                setPendingCount(count);
+            } catch {
+                if (active) {
+                    setPendingCount(0);
+                }
+            }
+        };
+
+        loadPendingRequests();
+        const intervalId = window.setInterval(loadPendingRequests, 30000);
+        return () => {
+            active = false;
+            window.clearInterval(intervalId);
+        };
+    }, []);
 
     const handleSearch = async (event) => {
         event.preventDefault();
@@ -62,10 +88,20 @@ const Friends = () => {
             <header className="social-heading">
                 <div>
                     <span className="social-eyebrow">PLAYER NETWORK</span>
-                    <h1>Find your next rival</h1>
-                    <p>Search by an exact User ID to find and connect with a player.</p>
+                    <h1>Player network</h1>
+                    <p>Find rivals and manage incoming friend requests.</p>
                 </div>
             </header>
+
+            {pendingCount > 0 && (
+                <div className="social-incoming-requests">
+                    <div className="social-incoming-requests-heading">
+                        <span className="social-eyebrow">INCOMING</span>
+                        <h2>Friend Requests</h2>
+                    </div>
+                    <FriendRequests onRequestsChange={setPendingCount} />
+                </div>
+            )}
 
             <form className="social-search" onSubmit={handleSearch}>
                 <label htmlFor="player-id">Player User ID</label>

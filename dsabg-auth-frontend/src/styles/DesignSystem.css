@@ -281,8 +281,8 @@ button:disabled {
 .practice-problem-solve,
 .problem-solve-action,
 .problem-solve-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -297,8 +297,8 @@ button:disabled {
 .room-join-button:hover:not(:disabled),
 .matchmaking-primary-button:hover:not(:disabled) {
   transform: none;
-  border-color: #404040;
-  background: #404040;
+  border-color: var(--ds-accent-hover);
+  background: var(--ds-accent-hover);
   color: #fff;
 }
 
@@ -626,8 +626,9 @@ button:disabled {
 .problem-solve-action,
 .problem-solve-button {
   min-height: 34px;
-  border: 1px solid var(--ds-text);
+  border: 1px solid var(--ds-accent);
   border-radius: var(--ds-radius-md);
+  background: var(--ds-accent);
   box-shadow: none;
   color: #fff;
 }
@@ -635,8 +636,8 @@ button:disabled {
 .practice-solve-action:hover,
 .problem-solve-action:hover,
 .problem-solve-button:hover {
-  border-color: #404040;
-  background: #404040;
+  border-color: var(--ds-accent-hover);
+  background: var(--ds-accent-hover);
   box-shadow: none;
 }
 
@@ -892,9 +893,9 @@ button:disabled {
 .profile-edit-form button[type="submit"] {
   min-height: 38px;
   padding: 0 16px;
-  border: 1px solid var(--ds-text);
+  border: 1px solid var(--ds-accent);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-text);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -962,8 +963,8 @@ button:disabled {
 .practice-problem-solve,
 .problem-solve-action,
 .problem-solve-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -1374,8 +1375,8 @@ button:disabled {
 }
 
 .battle-editor-actions .battle-submit-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -1514,7 +1515,7 @@ button:disabled {
 
 .problem-workspace-brand-mark {
   border-radius: var(--ds-radius-sm);
-  background: var(--ds-text);
+  background: var(--ds-accent);
   box-shadow: none;
 }
 
@@ -1560,14 +1561,14 @@ button:disabled {
 }
 
 .problem-editor-toolbar .problem-run-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 
 .problem-editor-toolbar .problem-run-button:hover:not(:disabled) {
-  border-color: #404040;
-  background: #404040;
+  border-color: var(--ds-accent-hover);
+  background: var(--ds-accent-hover);
   color: #fff;
 }
 
@@ -1677,9 +1678,9 @@ button:disabled {
 .reset-submit-btn,
 .otp-submit-btn {
   min-height: 42px;
-  border: 1px solid var(--ds-text);
+  border: 1px solid var(--ds-accent);
   border-radius: var(--ds-radius-md);
-  background: var(--ds-text);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -1688,7 +1689,7 @@ button:disabled {
 .forgot-submit-btn:hover:not(:disabled),
 .reset-submit-btn:hover:not(:disabled),
 .otp-submit-btn:hover:not(:disabled) {
-  background: #404040;
+  background: var(--ds-accent-hover);
 }
 
 .login-social-google {
@@ -2117,8 +2118,8 @@ button:disabled {
 }
 
 #root .battle-workspace .battle-editor-actions .battle-submit-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 
@@ -2129,8 +2130,8 @@ button:disabled {
 }
 
 #root .battle-workspace .battle-editor-actions .battle-submit-button:hover:not(:disabled) {
-  border-color: #404040;
-  background: #404040;
+  border-color: var(--ds-accent-hover);
+  background: var(--ds-accent-hover);
   color: #fff;
 }
 
@@ -2240,7 +2241,7 @@ button:disabled {
 }
 
 #root .problem-workspace-brand-mark {
-  background: var(--ds-text);
+  background: var(--ds-accent);
   box-shadow: none;
 }
 
@@ -2270,8 +2271,8 @@ button:disabled {
 }
 
 #root .problem-editor-toolbar .problem-run-button {
-  border-color: var(--ds-text);
-  background: var(--ds-text);
+  border-color: var(--ds-accent);
+  background: var(--ds-accent);
   color: #fff;
 }
 

@@ -10,7 +10,6 @@ const SIDEBAR_ITEMS = [
     { to: '/dashboard', label: 'Overview', icon: '⌂' },
     { to: '/problems', label: 'All Problems', icon: '≡' },
     { to: '/friends', label: 'Find players', icon: '+' },
-    { to: '/friends/requests', label: 'Requests', icon: '◇' },
     { to: '/friends/list', label: 'Friends', icon: '◎' },
     { to: '/profile', label: 'My profile', icon: '◉' },
 ];

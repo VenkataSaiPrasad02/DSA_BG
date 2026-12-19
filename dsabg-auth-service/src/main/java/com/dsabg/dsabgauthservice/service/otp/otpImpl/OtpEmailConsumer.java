@@ -7,7 +7,12 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.AmqpRejectAndDontRequeueException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.MailAuthenticationException;
+import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -18,20 +23,60 @@ public class OtpEmailConsumer {
     private static final Logger log =
             LoggerFactory.getLogger(OtpEmailConsumer.class);
 
+    @Value("${spring.mail.host:}")
+    private String smtpHost;
+
+    @Value("${spring.mail.port:0}")
+    private int smtpPort;
+
+    @Value("${spring.mail.password:}")
+    private String smtpPassword;
+
     private final JavaMailSender mailSender;
+    private final String fromEmail;
+
+    @Autowired
+    public OtpEmailConsumer(
+            JavaMailSender mailSender,
+            @Value("${spring.mail.username:}") String fromEmail) {
+        this.mailSender = mailSender;
+        this.fromEmail = fromEmail;
+    }
 
     public OtpEmailConsumer(JavaMailSender mailSender) {
-        this.mailSender = mailSender;
+        this(mailSender, "");
     }
 
     @RabbitListener(queues = RabbitMQConfig.EMAIL_QUEUE_NAME)
     public void consumeOtpEmail(OtpEmailMessage message) {
+        if (message == null
+                || message.email() == null
+                || message.email().isBlank()
+                || message.otp() == null
+                || message.otp().isBlank()) {
+            log.error("Discarding invalid OTP email payload: {}", message);
+            throw new AmqpRejectAndDontRequeueException(
+                    "Invalid OTP email message payload");
+        }
+
         try {
+            log.info("SMTP username: {}", fromEmail);
+            log.info("SMTP password configured: {}",
+                    smtpPassword != null && !smtpPassword.isBlank());
+            log.info("SMTP host: {}", smtpHost);
+            log.info("SMTP port: {}", smtpPort);
             MimeMessage mimeMessage = mailSender.createMimeMessage();
+            log.info("SMTP password length: {}",
+                    smtpPassword == null ? 0 : smtpPassword.length());
 
             MimeMessageHelper helper =
                     new MimeMessageHelper(mimeMessage, true, "UTF-8");
 
+            if (fromEmail != null && !fromEmail.isBlank()) {
+                helper.setFrom(fromEmail);
+            } else {
+                log.warn("spring.mail.username is not configured; sending OTP email without explicit From header");
+            }
             helper.setTo(message.email());
             helper.setSubject("⚔ DSABG | Email Verification");
             helper.setText(buildHtml(message.otp()), true);
@@ -40,8 +85,28 @@ public class OtpEmailConsumer {
 
             log.info("OTP email sent successfully to {}", message.email());
 
+        } catch (MailAuthenticationException ex) {
+            log.error(
+                    "SMTP authentication failed while sending OTP email to {}. Check MAIL_USERNAME/MAIL_PASSWORD: {}",
+                    message.email(),
+                    ex.getMessage(),
+                    ex);
+            throw new AmqpRejectAndDontRequeueException(
+                    "SMTP authentication failed while sending OTP email", ex);
+        } catch (MailException ex) {
+            log.error(
+                    "Failed to send OTP email to {}: {}",
+                    message.email(),
+                    ex.getMessage(),
+                    ex);
+            throw ex;
         } catch (MessagingException ex) {
-            throw new IllegalStateException(
+            log.error(
+                    "Failed to prepare DSABG verification email for {}: {}",
+                    message.email(),
+                    ex.getMessage(),
+                    ex);
+            throw new AmqpRejectAndDontRequeueException(
                     "Failed to prepare DSABG verification email", ex);
         }
     }

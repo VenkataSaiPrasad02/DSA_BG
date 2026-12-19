@@ -54,6 +54,18 @@ public class MatchmakingService {
                     Long.class
             );
 
+    private static final DefaultRedisScript<Long> RELEASE_LOCK_SCRIPT =
+            new DefaultRedisScript<>(
+                    """
+                    if redis.call('GET', KEYS[1]) == ARGV[1] then
+                        return redis.call('DEL', KEYS[1])
+                    else
+                        return 0
+                    end
+                    """,
+                    Long.class
+            );
+
     private static final Duration LOCK_TTL = Duration.ofSeconds(30);
     private static final Duration RESULT_TTL = Duration.ofMinutes(10);
 
@@ -135,7 +147,12 @@ public class MatchmakingService {
                 continue;
             }
 
-            int level = Integer.parseInt(levelValue.toString());
+            int level;
+            try {
+                level = Integer.parseInt(levelValue.toString());
+            } catch (NumberFormatException ignored) {
+                continue;
+            }
 
             Instant queuedAt = Instant.ofEpochMilli(
                     timestamp.longValue()
@@ -162,23 +179,22 @@ public class MatchmakingService {
         }
 
         players.sort(
-                Comparator.comparingInt(
-                        MatchmakingPlayer::level
-                )
+                Comparator.comparingInt(MatchmakingPlayer::level)
+                        .thenComparing(MatchmakingPlayer::queuedAt)
         );
 
         MatchmakingPlayer playerA = null;
         MatchmakingPlayer playerB = null;
 
-        int minimumDifference = Integer.MAX_VALUE;
+        long minimumDifference = Long.MAX_VALUE;
 
         for (int i = 0; i < players.size() - 1; i++) {
 
             MatchmakingPlayer current = players.get(i);
             MatchmakingPlayer next = players.get(i + 1);
 
-            int difference = Math.abs(
-                    current.level() - next.level()
+            long difference = Math.abs(
+                    (long) current.level() - next.level()
             );
 
             if (difference < minimumDifference) {
@@ -218,13 +234,13 @@ public class MatchmakingService {
 
         ParticipantRequest participantA = new ParticipantRequest(
                 playerA.userId(),
-                profileA.displayName(),
+                resolveDisplayName(profileA, playerA.userId()),
                 "A"
         );
 
         ParticipantRequest participantB = new ParticipantRequest(
                 playerB.userId(),
-                profileB.displayName(),
+                resolveDisplayName(profileB, playerB.userId()),
                 "B"
         );
 
@@ -232,6 +248,18 @@ public class MatchmakingService {
                 participantA,
                 participantB
         );
+    }
+
+    private String resolveDisplayName(
+            FriendListProfileResponse profile,
+            String fallbackUserId
+    ) {
+        if (profile != null
+                && profile.displayName() != null
+                && !profile.displayName().isBlank()) {
+            return profile.displayName();
+        }
+        return fallbackUserId;
     }
 
     public void removeMatchedPlayers(
@@ -252,6 +280,11 @@ public class MatchmakingService {
     }
 
     public BattleResponse createBattleForClosestPair() {
+        MatchCreationResult result = createBattleForClosestPairInternal();
+        return result != null ? result.battle() : null;
+    }
+
+    private MatchCreationResult createBattleForClosestPairInternal() {
 
         String lockToken = UUID.randomUUID().toString();
 
@@ -332,19 +365,33 @@ public class MatchmakingService {
             BattleResponse battleResponse =
                     battleServiceClient.createBattle(request);
 
+            if (battleResponse == null) {
+                throw new IllegalStateException(
+                        "Battle service returned an empty battle response"
+                );
+            }
+
             // 8. Store the battle result for both players
             storeMatchResult(pair, battleResponse);
-            notifyMatchedPlayers(pair, battleResponse);
 
-            // 9. Remove players only after successful creation
+            // 9. Remove players only after successful creation and result storage
             removeMatchedPlayers(pair);
 
-            return battleResponse;
+            // 10. Notify active SSE subscribers best-effort
+            notifyMatchedPlayers(pair, battleResponse);
+
+            return new MatchCreationResult(pair, battleResponse);
 
         } finally {
 
             releaseMatchmakingLock(lockToken);
         }
+    }
+
+    private record MatchCreationResult(
+            List<MatchmakingPlayer> pair,
+            BattleResponse battle
+    ) {
     }
 
     private void storeMatchResult(
@@ -378,25 +425,21 @@ public class MatchmakingService {
 
     private void releaseMatchmakingLock(String lockToken) {
 
-        String script = """
-                if redis.call('GET', KEYS[1]) == ARGV[1] then
-                    return redis.call('DEL', KEYS[1])
-                else
-                    return 0
-                end
-                """;
-
-        DefaultRedisScript<Long> redisScript =
-                new DefaultRedisScript<>(script, Long.class);
-
         redisTemplate.execute(
-                redisScript,
+                RELEASE_LOCK_SCRIPT,
                 List.of(MATCHMAKING_LOCK_KEY),
                 lockToken
         );
     }
 
     public MatchmakingResponse joinQueue(MatchmakingRequest request) {
+
+        if (request == null || request.userId() == null || request.userId().isBlank()) {
+            throw new IllegalArgumentException("User ID must not be blank");
+        }
+        if (request.level() == null || request.level() < 1) {
+            throw new IllegalArgumentException("Player level must be at least 1");
+        }
 
         String userId = request.userId();
 
@@ -409,72 +452,6 @@ public class MatchmakingService {
                     "Player already has a matched battle",
                     existingBattle
             );
-        }
-
-        public SseEmitter subscribeToMatchResult(String userId) {
-            SseEmitter emitter = new SseEmitter(0L);
-            Set<SseEmitter> subscribers = matchSubscribers.computeIfAbsent(
-                    userId,
-                    ignored -> new CopyOnWriteArraySet<>()
-            );
-            subscribers.add(emitter);
-
-            Runnable removeSubscriber = () -> {
-                subscribers.remove(emitter);
-                if (subscribers.isEmpty()) {
-                    matchSubscribers.remove(userId, subscribers);
-                }
-            };
-            emitter.onCompletion(removeSubscriber);
-            emitter.onTimeout(() -> {
-                removeSubscriber.run();
-                emitter.complete();
-            });
-            emitter.onError(error -> removeSubscriber.run());
-
-            BattleResponse existingBattle = getStoredMatchResult(userId);
-            if (existingBattle != null) {
-                sendMatchResult(userId, emitter, existingBattle);
-            }
-            return emitter;
-        }
-
-        private void notifyMatchedPlayers(
-                List<MatchmakingPlayer> players,
-                BattleResponse battle
-        ) {
-            for (MatchmakingPlayer player : players) {
-                Set<SseEmitter> subscribers = matchSubscribers.get(player.userId());
-                if (subscribers == null) {
-                    continue;
-                }
-                subscribers.forEach(emitter -> sendMatchResult(player.userId(), emitter, battle));
-            }
-        }
-
-        private void sendMatchResult(
-                String userId,
-                SseEmitter emitter,
-                BattleResponse battle
-        ) {
-            try {
-                emitter.send(SseEmitter.event()
-                        .name("match-found")
-                        .data(new MatchmakingResponse(
-                                "MATCHED",
-                                "Match found successfully",
-                                battle
-                        )));
-            } catch (IOException exception) {
-                Set<SseEmitter> subscribers = matchSubscribers.get(userId);
-                if (subscribers != null) {
-                    subscribers.remove(emitter);
-                    if (subscribers.isEmpty()) {
-                        matchSubscribers.remove(userId, subscribers);
-                    }
-                }
-                emitter.completeWithError(exception);
-            }
         }
 
         Instant queuedAt = Instant.now();
@@ -493,13 +470,31 @@ public class MatchmakingService {
             );
         }
 
-        BattleResponse battle = createBattleForClosestPair();
+        MatchCreationResult matchResult;
+        try {
+            matchResult = createBattleForClosestPairInternal();
+        } catch (RuntimeException exception) {
+            if (getStoredMatchResult(userId) == null) {
+                removePlayer(userId);
+            }
+            throw exception;
+        }
 
-        if (battle != null) {
+        if (matchResult != null
+                && matchResult.pair().stream().anyMatch(player -> userId.equals(player.userId()))) {
             return new MatchmakingResponse(
                     "MATCHED",
                     "Match found successfully",
-                    battle
+                    matchResult.battle()
+            );
+        }
+
+        BattleResponse matchedBattle = getStoredMatchResult(userId);
+        if (matchedBattle != null) {
+            return new MatchmakingResponse(
+                    "MATCHED",
+                    "Match found successfully",
+                    matchedBattle
             );
         }
 
@@ -510,7 +505,88 @@ public class MatchmakingService {
         );
     }
 
+    public SseEmitter subscribeToMatchResult(String userId) {
+
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID must not be blank");
+        }
+
+        SseEmitter emitter = new SseEmitter(0L);
+
+        Runnable removeSubscriber = () -> removeSubscriber(userId, emitter);
+        emitter.onCompletion(removeSubscriber);
+        emitter.onTimeout(() -> {
+            removeSubscriber.run();
+            emitter.complete();
+        });
+        emitter.onError(error -> removeSubscriber.run());
+
+        matchSubscribers.compute(userId, (key, existing) -> {
+            Set<SseEmitter> subscribers = existing != null
+                    ? existing
+                    : new CopyOnWriteArraySet<>();
+            subscribers.add(emitter);
+            return subscribers;
+        });
+
+        BattleResponse existingBattle = getStoredMatchResult(userId);
+        if (existingBattle != null) {
+            sendMatchResult(userId, emitter, existingBattle);
+        }
+
+        return emitter;
+    }
+
+    private void notifyMatchedPlayers(
+            List<MatchmakingPlayer> players,
+            BattleResponse battle
+    ) {
+        for (MatchmakingPlayer player : players) {
+            Set<SseEmitter> subscribers = matchSubscribers.get(player.userId());
+            if (subscribers == null) {
+                continue;
+            }
+            subscribers.forEach(emitter -> sendMatchResult(player.userId(), emitter, battle));
+        }
+    }
+
+    private void sendMatchResult(
+            String userId,
+            SseEmitter emitter,
+            BattleResponse battle
+    ) {
+        try {
+            emitter.send(SseEmitter.event()
+                    .name("match-found")
+                    .data(new MatchmakingResponse(
+                            "MATCHED",
+                            "Match found successfully",
+                            battle
+                    )));
+            removeSubscriber(userId, emitter);
+            emitter.complete();
+        } catch (IOException | IllegalStateException exception) {
+            removeSubscriber(userId, emitter);
+            try {
+                emitter.completeWithError(exception);
+            } catch (IllegalStateException ignored) {
+                // Emitter was already completed concurrently
+            }
+        }
+    }
+
+    private void removeSubscriber(String userId, SseEmitter emitter) {
+        matchSubscribers.computeIfPresent(userId, (key, subscribers) -> {
+            subscribers.remove(emitter);
+            return subscribers.isEmpty() ? null : subscribers;
+        });
+    }
+
     public void leaveQueue(String userId) {
+
+        if (userId == null || userId.isBlank()) {
+            throw new IllegalArgumentException("User ID must not be blank");
+        }
 
         BattleResponse existingBattle =
                 getStoredMatchResult(userId);
